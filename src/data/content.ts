@@ -81,21 +81,42 @@ export const beforeAfter = {
     tag: "Hoy",
     title: "Respondes lo mismo todo el día",
     items: ["No apareces en Google", "Se te pasan mensajes"],
-    chat: { header: "WhatsApp · 23 sin leer", messages: ["¿Precio?", "¿Atienden hoy?", "¿Dónde quedan?", "¿Hola?"], late: "Respondiste 6 horas después" },
+    chat: {
+      header: "WhatsApp",
+      contact: "Taller Rápido",
+      unread: 23,
+      messages: [
+        { text: "¿Precio del cambio de aceite?", time: "11:42 p. m." },
+        { text: "¿Atienden hoy?", time: "11:58 p. m." },
+        { text: "¿Dónde quedan?", time: "7:15 a. m." },
+        { text: "¿Hola?", time: "7:16 a. m." },
+        { text: "Necesito un turno ya", time: "8:03 a. m." },
+      ],
+      late: "Respondiste 6 horas después",
+      input: "Mensaje",
+    },
+    /** Reloj que cuenta las horas sin responder mientras llegan los mensajes. */
+    clock: { label: "Sin responder", hours: 6, unit: "h", sub: "23 mensajes sin leer" },
   },
   after: {
     tag: "Con Kodena",
     title: "Atiende aunque estés ocupado",
     items: ["Te encuentran en Google", "Responde al instante"],
+    /** Tarjeta que aparece cuando el deslizador descubre la web. */
+    card: { label: "Atendido", title: "Al instante", sub: "Turno para mañana, 10:00 a. m." },
     phone: {
       name: "Taller Rápido",
       cover: "Mecánica y mantenimiento en San Miguel",
       agent: "Asistente de Taller Rápido",
       reply: "Sí, mañana atendemos de 8 a. m. a 6 p. m. ¿Te separo un turno?",
+      cta: "Reservar turno",
+      chips: ["Mecánica", "Frenos", "Aceite"],
       doneTitle: "Turno registrado",
       done: "Mañana, 10:00 a. m.",
     },
   },
+  hint: "Desliza para comparar",
+  sliderLabel: "Comparar cómo es hoy y cómo sería con Kodena",
   note: "Ejemplo ilustrativo.",
 };
 
