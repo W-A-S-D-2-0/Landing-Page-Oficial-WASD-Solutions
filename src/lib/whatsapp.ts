@@ -14,20 +14,20 @@ export type WhatsAppIntent =
   | { type: "lead"; message: string };
 
 const messages = {
-  general: "Hola Kodena, quiero información sobre una web para mi negocio.",
-  demo: "Hola Kodena, quiero mi demo gratis. Les cuento de mi negocio:",
+  general: "Hola Kodena, quiero información sobre una web para mi proyecto.",
+  demo: "Hola Kodena, quiero mi demo gratis. Les cuento de mi proyecto:",
   demoFor: (business: string, description: string, service: string) =>
     [
       "Hola Kodena, quiero mi demo gratis.",
-      business && `Mi negocio: ${business}.`,
+      business && `Mi proyecto: ${business}.`,
       description && `A qué se dedica: ${description}.`,
       `Me interesa ${service}.`,
     ]
       .filter(Boolean)
       .join(" "),
-  service: (service: string) => `Hola Kodena, quiero información sobre ${service} para mi negocio.`,
+  service: (service: string) => `Hola Kodena, quiero información sobre ${service} para mi proyecto.`,
   project: (projectName: string) =>
-    `Hola Kodena, vi el proyecto de ${projectName} y quiero algo así para mi negocio.`,
+    `Hola Kodena, vi el proyecto de ${projectName} y quiero algo así para mi proyecto.`,
 } as const;
 
 export function whatsappMessage(intent: WhatsAppIntent): string {

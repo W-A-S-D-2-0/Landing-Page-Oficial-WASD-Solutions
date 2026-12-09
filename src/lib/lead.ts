@@ -37,10 +37,10 @@ export function validateLead(lead: Lead): LeadErrors {
     errors.name = "Escribe tu nombre.";
   }
   if (lead.business.trim().length < 2) {
-    errors.business = "Escribe el nombre de tu negocio.";
+    errors.business = "Escribe el nombre de tu proyecto.";
   }
   if (!lead.businessType) {
-    errors.businessType = "Elige el rubro de tu negocio.";
+    errors.businessType = "Elige el rubro de tu proyecto.";
   }
 
   const phone = normalizePeruPhone(lead.whatsapp);
@@ -52,7 +52,7 @@ export function validateLead(lead: Lead): LeadErrors {
 
   const link = lead.link.trim();
   if (link && !/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(link)) {
-    errors.link = "Revisa el link. Ejemplo: instagram.com/tunegocio";
+    errors.link = "Revisa el link. Ejemplo: instagram.com/tumarca";
   }
 
   if (!lead.privacy) {
@@ -67,7 +67,7 @@ function leadMessage(lead: Lead): string {
     "Hola Kodena, quiero mi demo gratis.",
     "",
     `• Nombre: ${lead.name.trim()}`,
-    `• Negocio: ${lead.business.trim()}`,
+    `• Proyecto: ${lead.business.trim()}`,
     `• Rubro: ${lead.businessType}`,
     `• WhatsApp: ${normalizePeruPhone(lead.whatsapp)}`,
   ];

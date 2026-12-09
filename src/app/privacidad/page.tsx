@@ -20,7 +20,7 @@ export default function PrivacidadPage() {
       <p>[POLÍTICA DE PRIVACIDAD — texto legal pendiente de redactar y revisar por el equipo/asesor legal.]</p>
       <p>Debe incluir como mínimo:</p>
       <ul>
-        <li>Qué datos recopilamos (nombre, negocio, rubro, WhatsApp, link opcional).</li>
+        <li>Qué datos recopilamos (nombre, proyecto, rubro, WhatsApp, link opcional).</li>
         <li>Para qué los usamos (contactarte sobre tu diagnóstico y demo).</li>
         <li>Banco de datos personales y su inscripción ante la ANPD.</li>
         <li>Cómo ejercer tus derechos ARCO y a quién escribir: {site.contact.email}.</li>
