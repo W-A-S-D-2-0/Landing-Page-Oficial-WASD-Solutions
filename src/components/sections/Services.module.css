@@ -7,7 +7,7 @@
 .card {
   display: flex;
   flex-direction: column;
-  padding: 28px 26px 24px;
+  padding: 20px 20px 24px;
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-soft);
@@ -21,19 +21,358 @@
   box-shadow: var(--shadow-card);
 }
 
-/* Ícono de línea coral sobre fondo coral suave */
-.icon {
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
+/* Miniaturas: siempre claras (son mockups). Se arman una vez cuando la tarjeta se hace visible. */
+.mock {
+  position: relative;
+  height: 176px;
+  overflow: hidden;
+  padding: 14px;
   border-radius: 16px;
   background: var(--accent-soft);
-  color: var(--accent-strong);
+  color: #123b49;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.mock p {
+  margin: 0;
+}
+
+/* Web */
+.window {
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgb(11 38 48 / 0.12);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  background: #eef0ec;
+}
+
+.bar i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #cfd3cc;
+}
+
+.bar span {
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 5px;
+  background: #fff;
+  font-size: 10.5px;
+  color: #4b535d;
+}
+
+.bar em {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: nowrap;
+  font-style: normal;
+}
+
+.page {
+  display: grid;
+  gap: 7px;
+  padding: 10px;
+}
+
+.page b {
+  font-size: 13px;
+}
+
+.hero {
+  height: 38px;
+  border-radius: 8px;
+  background: linear-gradient(150deg, #1a5466, #3d8a9e);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.tiles span {
+  padding: 14px 4px 4px;
+  border-radius: 7px;
+  background: #f1efea;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Agente */
+.mockChat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mine,
+.theirs {
+  max-width: 82%;
+  padding: 8px 11px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.mine {
+  align-self: flex-end;
+  border-bottom-right-radius: 3px;
+  background: #123b49;
+  color: #fff;
+}
+
+.theirs {
+  align-self: flex-start;
+  border-bottom-left-radius: 3px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(11 38 48 / 0.1);
+}
+
+/* El aviso «escribiendo» y la respuesta ocupan el mismo lugar */
+.reply {
+  display: grid;
+}
+
+.reply > * {
+  grid-area: 1 / 1;
+}
+
+.typing {
+  display: flex;
+  align-self: flex-start;
+  opacity: 0;
+  gap: 4px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9aa7ab;
+}
+
+/* Reservas */
+.mockBooking {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+}
+
+.dayHead b {
+  font-size: 13px;
+}
+
+.week,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.week span {
+  font-size: 10px;
+  font-weight: 700;
+  color: #6b7480;
+}
+
+.days i {
+  aspect-ratio: 1.5;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.days i[data-on] {
+  background: var(--accent-strong);
+}
+
+.slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #dcefe4;
+  color: #1f6a45;
+  font-weight: 700;
+}
+
+/* App */
+.mockApp {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgb(11 38 48 / 0.12);
+}
+
+.notice b {
+  display: block;
+  font-size: 13px;
+}
+
+.noticeIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #dcefe4;
+  color: #1f6a45;
+}
+
+.accept {
+  justify-self: start;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #123b49;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ───────── Movimiento: una sola vez, cuando la tarjeta aparece ───────── */
+
+:global(.js) .card:global(.is-visible) .bar em {
+  animation: typeUrl 0.9s steps(10, end) 0.5s both;
+}
+
+:global(.js) .card:global(.is-visible) .hero {
+  animation: wipe 0.8s var(--ease-out) 1.1s both;
+}
+
+:global(.js) .card:global(.is-visible) .tiles span {
+  animation: rise 0.5s var(--ease-out) calc(1.6s + var(--k) * 0.15s) both;
+}
+
+:global(.js) .card:global(.is-visible) .mine {
+  animation: rise 0.5s var(--ease-out) 0.5s both;
+}
+
+:global(.js) .card:global(.is-visible) .typing {
+  animation: typingShow 1.4s linear 1s both;
+}
+
+:global(.js) .card:global(.is-visible) .typing i {
+  animation: dot 0.6s ease-in-out 1s 2 alternate;
+}
+
+:global(.js) .card:global(.is-visible) .theirs {
+  animation: rise 0.5s var(--ease-out) 2.4s both;
+}
+
+:global(.js) .card:global(.is-visible) .days i[data-on] {
+  animation: pick 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1s both;
+}
+
+:global(.js) .card:global(.is-visible) .slot {
+  animation: rise 0.5s var(--ease-out) 1.6s both;
+}
+
+:global(.js) .card:global(.is-visible) .notice {
+  animation: drop 0.6s var(--ease-out) 0.6s both;
+}
+
+:global(.js) .card:global(.is-visible) .accept {
+  animation: press 0.5s ease 1.9s both;
+}
+
+@keyframes typeUrl {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: 12ch;
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes typingShow {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes dot {
+  to {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes pick {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes press {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.92);
+    background: #1f6a45;
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .name {
-  margin-top: 22px;
+  margin-top: 20px;
   font-family: var(--font-display);
   font-size: 23px;
   font-weight: 800;
