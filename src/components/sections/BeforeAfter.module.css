@@ -5,18 +5,213 @@
 .compare {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: 32px;
+  gap: 48px;
   align-items: center;
-  padding: 44px;
+  padding: 48px clamp(24px, 4vw, 64px);
   border-radius: 28px;
   background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 
-.side {
+.compare {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.col {
+  display: grid;
+  gap: 32px;
+  align-self: center;
+}
+
+.left {
+  justify-self: end;
+  max-width: 24rem;
+}
+
+.right {
+  justify-self: start;
+  max-width: 24rem;
+}
+
+.text h3 {
+  font-size: clamp(26px, 2.2vw, 32px);
+}
+
+/* Hojas grandes y suaves del isotipo, detrás del celular */
+.leafA,
+.leafB {
+  position: absolute;
+  z-index: -1;
+  border-radius: 80px 240px 80px 240px;
+  pointer-events: none;
+}
+
+.leafA {
+  left: 50%;
+  top: 14%;
+  width: 520px;
+  height: 200px;
+  margin-left: -260px;
+  background: var(--logo-coral);
+  opacity: 0.09;
+  transform: skewX(-40deg);
+}
+
+.leafB {
+  left: 50%;
+  top: 40%;
+  width: 460px;
+  height: 180px;
+  margin-left: -150px;
+  background: var(--logo-peach);
+  opacity: 0.15;
+  transform: skewX(40deg);
+}
+
+/* Tarjetas a los lados: el reloj de las horas sin responder y la respuesta */
+.card {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 14px 30px rgb(11 38 48 / 0.1);
+}
+
+.card small {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.card b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.card em {
+  display: block;
+  margin-top: 2px;
+  font-size: 14.5px;
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+.clock b {
+  color: var(--bad);
+}
+
+.ring {
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: conic-gradient(var(--bad) calc(var(--turn, 1) * 360deg), var(--bad-soft) 0);
+}
+
+.ring::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+/* Horas que pasan mientras llegan los mensajes */
+@property --h {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 6;
+}
+
+@property --turn {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+.hours {
+  --h: 6;
+  counter-reset: hrs var(--h);
+}
+
+.hours::before {
+  content: counter(hrs);
+}
+
+.hours span {
+  margin-left: 4px;
+  font-size: 20px;
+}
+
+.compare[data-phase="play"] .hours {
+  animation: hrs 3.8s steps(6, end) 0.9s both;
+}
+
+.compare[data-phase="play"] .ring {
+  animation: turn 3.8s linear 0.9s both;
+}
+
+@keyframes hrs {
+  from {
+    --h: 0;
+  }
+  to {
+    --h: 6;
+  }
+}
+
+@keyframes turn {
+  from {
+    --turn: 0;
+  }
+  to {
+    --turn: 1;
+  }
+}
+
+.okMark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--good-soft);
+  color: var(--success);
+}
+
+.answered b {
+  color: var(--success);
+}
+
+/* Entradas: el reloj llega con el celular; la respuesta, cuando el deslizador descubre la web */
+.compare[data-phase="armed"] .clock,
+.compare[data-phase="armed"] .answered,
+.compare[data-phase="play"]:not([data-revealed]) .answered {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.clock,
+.answered {
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+}
+
+.compare[data-phase="play"] .clock {
+  transition-delay: 0.4s;
 }
 
 .text h3 {
@@ -81,17 +276,6 @@
   color: var(--success);
 }
 
-.arrow {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--cta-bg);
-  color: var(--cta-fg);
-  box-shadow: var(--cta-shadow);
-}
-
 .note {
   margin-top: 14px;
   font-size: 15px;
@@ -102,20 +286,448 @@
 /* ───────── Celulares (mockups, siempre claros) ───────── */
 
 .phone {
-  flex: none;
-  width: 210px;
-  padding: 8px;
-  border-radius: 34px;
+  position: relative;
+  width: 290px;
+  padding: 10px;
+  border-radius: 44px;
   background: var(--device);
-  box-shadow: 0 24px 50px rgb(15 34 41 / 0.22);
+  box-shadow:
+    0 0 0 1.5px rgb(255 255 255 / 0.12),
+    0 30px 60px rgb(15 34 41 / 0.28);
+}
+
+/* Isla del celular */
+.island {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  z-index: 6;
+  width: 74px;
+  height: 20px;
+  margin-left: -37px;
+  border-radius: 999px;
+  background: #05161c;
 }
 
 .screen {
-  height: 410px;
+  position: relative;
+  height: 560px;
   overflow: hidden;
-  border-radius: 27px;
+  border-radius: 35px;
   background: var(--mock-bg);
   color: var(--mock-ink);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  background: var(--mock-bg);
+}
+
+/* «Hoy» queda encima y el deslizador lo recorta por la derecha */
+.layerBefore {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.signal {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.signal i {
+  width: 3px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.signal i:nth-child(1) {
+  height: 5px;
+}
+
+.signal i:nth-child(2) {
+  height: 8px;
+}
+
+.signal i:nth-child(3) {
+  height: 11px;
+}
+
+.signal b {
+  width: 20px;
+  height: 10px;
+  margin-left: 5px;
+  border-radius: 3px;
+  border: 1.5px solid currentColor;
+}
+
+/* ───────── Hoy: WhatsApp ───────── */
+
+.wa {
+  display: flex;
+  flex-direction: column;
+  background: #efeae2 radial-gradient(rgb(0 0 0 / 0.045) 1px, transparent 1.5px) 0 0 / 14px 14px;
+}
+
+.wa .status {
+  background: #075e54;
+  color: #fff;
+}
+
+.waHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 10px;
+  background: #075e54;
+  color: #fff;
+}
+
+.waHead b {
+  display: block;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.waHead small {
+  font-size: 11.5px;
+  opacity: 0.8;
+}
+
+.back {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #cfd8dc;
+  color: #37474f;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Número de mensajes sin leer: sube hasta 23 */
+@property --count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 23;
+}
+
+.badge {
+  --count: 23;
+  counter-reset: unread var(--count);
+  margin-left: auto;
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #062b14;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.badge::after {
+  content: counter(unread);
+}
+
+.stage[data-phase="play"] .badge {
+  animation: unread 3.6s linear 0.6s both;
+}
+
+@keyframes unread {
+  from {
+    --count: 0;
+  }
+  to {
+    --count: 23;
+  }
+}
+
+.chat {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  flex: 1;
+  padding: 12px 10px;
+}
+
+.chat p {
+  justify-self: start;
+  max-width: 84%;
+  padding: 7px 10px 4px;
+  border-radius: 10px;
+  border-top-left-radius: 3px;
+  background: #fff;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.1);
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+
+.chat time {
+  display: block;
+  margin-top: 1px;
+  font-size: 10px;
+  text-align: right;
+  color: #8a8f93;
+}
+
+.late {
+  justify-self: center;
+  margin-top: 4px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #fff3c4;
+  color: #6b5414;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 14px;
+}
+
+.input span {
+  flex: 1;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  color: #8a8f93;
+}
+
+.input i {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #00a884;
+}
+
+/* Los mensajes llegan de a uno, el aviso de las 6 horas después y recién entonces el deslizador */
+.stage[data-phase="armed"] .chat p,
+.stage[data-phase="armed"] .late,
+.stage[data-phase="armed"] .phone {
+  opacity: 0;
+}
+
+.stage[data-phase="play"] .chat p {
+  animation: msg 0.5s var(--ease-out) calc(0.9s + var(--i) * 0.55s) both;
+}
+
+.stage[data-phase="play"] .late {
+  animation: msg 0.6s var(--ease-out) 3.7s both;
+}
+
+.stage[data-phase="play"] .phone {
+  animation: phoneIn 0.9s var(--ease-out) both;
+}
+
+@keyframes msg {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+@keyframes phoneIn {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+}
+
+/* ───────── Con Kodena: la web con el asistente ───────── */
+
+.web {
+  background: #f7fafb;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 18px 10px;
+}
+
+.nav b {
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+
+.nav span {
+  display: grid;
+  gap: 3px;
+}
+
+.nav span i {
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: #1a5466;
+}
+
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  height: 150px;
+  margin: 0 14px;
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(150deg, #1a5466, #3d8a9e);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.cover em {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #f16e59;
+  font-size: 12.5px;
+  font-style: normal;
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+  margin: 10px 14px 0;
+}
+
+.chips span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e2eef1;
+  color: #1a5466;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.agent {
+  margin: 10px 14px 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #e2eef1;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.agent b {
+  display: block;
+  font-size: 11.5px;
+  color: #1a5466;
+}
+
+.done {
+  background: #dcefe4;
+}
+
+.done b {
+  color: #1f6a45;
+}
+
+/* ───────── Deslizador ───────── */
+
+.stage {
+  position: relative;
+}
+
+.handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  z-index: 5;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--logo-coral);
+  pointer-events: none;
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  background: var(--logo-coral);
+  box-shadow: 0 6px 16px rgb(241 110 89 / 0.5);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* Control real (teclado, mouse y dedo) sobre toda la pantalla, invisible */
+.range {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.screen:has(.range:focus-visible) {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.pill {
+  position: absolute;
+  bottom: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.14);
+}
+
+.pillBad {
+  left: 14px;
+  background: #fde6e0;
+  color: #b8432f;
+}
+
+.pillGood {
+  right: 14px;
+  background: #dcefe4;
+  color: #1f6a45;
+}
+
+.hint {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .chatScreen {
@@ -209,29 +821,41 @@
 
 @media (max-width: 1100px) {
   .compare {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 28px;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 24px;
+    padding: 32px 24px;
   }
 
-  .arrow {
-    margin-inline: auto;
-    transform: rotate(90deg);
+  .stage {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+  }
+
+  .left,
+  .right {
+    justify-self: stretch;
+    max-width: none;
+  }
+
+  .leafA,
+  .leafB {
+    display: none;
   }
 }
 
 @media (max-width: 760px) {
   .compare {
-    padding: 22px 18px;
-  }
-
-  .side {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 18px;
   }
 
   .phone {
-    align-self: center;
+    width: min(290px, 100%);
+  }
+
+  .screen {
+    height: 540px;
   }
 
   .text h3 {
@@ -240,5 +864,11 @@
 
   .note {
     text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knob {
+    box-shadow: none;
   }
 }
