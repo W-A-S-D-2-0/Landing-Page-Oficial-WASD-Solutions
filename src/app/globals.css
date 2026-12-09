@@ -108,6 +108,8 @@ body {
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-state: cubic-bezier(0.4, 0, 0.2, 1);
   --header-h: 80px;
+  /* Margen lateral común: header, portada y secciones */
+  --gutter: clamp(20px, 5vw, 112px);
   /* Cuánto espera la entrada del hero (lo que dura la pantalla de entrada) */
   --intro-delay: 1.95s;
 }
@@ -240,6 +242,11 @@ video {
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
+}
+
+/* Los controles sin forma propia se redondean; los demás conservan su radio */
+a:focus-visible,
+button:focus-visible {
   border-radius: 6px;
 }
 
@@ -296,15 +303,9 @@ video {
 
 .container {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1840px;
   margin-inline: auto;
-  padding-inline: 40px;
-}
-
-@media (max-width: 760px) {
-  .container {
-    padding-inline: 20px;
-  }
+  padding-inline: var(--gutter);
 }
 
 .section {

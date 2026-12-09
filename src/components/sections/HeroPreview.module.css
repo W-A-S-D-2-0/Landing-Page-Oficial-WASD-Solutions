@@ -5,7 +5,7 @@
 .frame {
   --hue: 200;
   --brand: hsl(var(--hue) 45% 30%);
-  --brand-2: hsl(calc(var(--hue) + 25) 50% 44%);
+  --brand-2: hsl(calc(var(--hue) + 25) 50% 38%);
   --soft: hsl(var(--hue) 35% 95%);
   position: relative;
   height: 480px;

@@ -34,13 +34,14 @@
 
 .col ul {
   display: grid;
-  gap: 10px;
+  gap: 0;
   font-size: 16.5px;
 }
 
 .col a {
-  display: inline-block;
-  padding: 2px 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   transition: color 200ms var(--ease-state);
 }
 
