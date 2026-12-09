@@ -105,3 +105,10 @@
     gap: 16px;
   }
 }
+
+/* Foco bien visible en el enlace de cada tarjeta (la tarjeta sube al pasar el mouse) */
+.ask:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 999px;
+}

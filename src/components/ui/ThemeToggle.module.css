@@ -6,15 +6,24 @@
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 12px;
-  background: var(--surface);
+  border-radius: 50%;
+  background: transparent;
   color: var(--text);
-  box-shadow: inset 0 0 0 1px var(--border);
-  transition: box-shadow 200ms var(--ease-state);
+  transition:
+    background-color 200ms var(--ease-state),
+    transform 200ms var(--ease-out);
 }
 
 .toggle:hover {
-  box-shadow: inset 0 0 0 1.5px var(--primary);
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.toggle:active {
+  transform: scale(0.9);
+}
+
+.toggle:hover .icon[data-show] {
+  transform: rotate(18deg) scale(1.08);
 }
 
 .icon {

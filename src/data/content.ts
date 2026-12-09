@@ -27,58 +27,22 @@ export const header = {
 /* ───────────────────────── Hero ───────────────────────── */
 
 /**
- * Hero para dueños de negocio de 30 a 50 años: qué se llevan, en cuánto
- * tiempo y sin riesgo, con WhatsApp como primer paso. Textos grandes y claros.
+ * Portada: titular, un botón a WhatsApp y los trabajos reales en un abanico.
+ * Las capturas son de webs publicadas (carpeta /public/proyectos). De izquierda
+ * a derecha: Doomsday, Woodland (al centro, la más grande) y Kapital. Los dos
+ * celulares son el de Woodland (junto a su web) y el de Kapital.
  */
 export const hero = {
-  /** Lema de la marca, con la barrita coral delante. */
-  tagline: "Soluciones digitales para tu negocio",
   /** El título se arma así: before + highlight (en coral). */
-  title: { before: "Páginas web que hacen crecer", highlight: "tu negocio" },
+  title: { before: "Webs, agentes con IA y apps", highlight: "a tu medida" },
   subtitle: "Lista en 48 horas. La ves antes de pagar.",
   primaryCta: "Solicita tu demo gratis",
-  secondaryCta: "Conoce más",
-  /** Cuatro garantías con ícono (del tablero de marca). */
-  features: [
-    { icon: "monitor", text: "Demo gratis" },
-    { icon: "clock", text: "Listo en 48 horas" },
-    { icon: "whatsapp", text: "Todo por WhatsApp" },
-    { icon: "shield", text: "Garantía de 60 días" },
-  ] as Array<{ icon: IconName; text: string }>,
-  /**
-   * Foto real del equipo (por ejemplo /equipo/hero.webp, 1000×1100).
-   * Mientras sea null se muestra la web de ejemplo sobre un fondo de marca.
-   * Nunca fotos de stock ni generadas con IA.
-   */
-  photo: null as null | { src: string; alt: string },
-  /**
-   * Ejemplo ilustrativo dentro del celular del hero: un pedido de principio a
-   * fin en un negocio ficticio. Sus precios no son de Kodena. Los textos del
-   * chat son cortos para que entren en el celular.
-   */
-  demo: {
-    name: "Dulce Antojo",
-    description: "Repostería artesanal con delivery en Surco",
-    products: [
-      { name: "Torta de chocolate", price: "S/ 65" },
-      { name: "Tres leches", price: "S/ 55" },
-      { name: "Caja de alfajores", price: "S/ 28" },
-    ],
-    siteCta: "Pedir por WhatsApp",
-    assistant: "Asistente en línea",
-    typing: "Escribiendo…",
-    chat: {
-      ask: "Hola, ¿hacen tortas para el sábado?",
-      offer: "¡Sí! Tenemos chocolate y tres leches. ¿Para cuántas personas?",
-      detail: "Para 15, de chocolate.",
-      confirm: "Listo, queda separada para el sábado.",
-    },
-    order: { title: "Pedido registrado", text: "Torta de chocolate, 15 personas, sábado" },
-    alert: { title: "Aviso a tu celular", text: "Te llegó un pedido mientras atendías" },
-    note: "Ejemplo ilustrativo.",
+  projectsCta: "Mira lo que hicimos",
+  showcase: {
+    left: { domain: "doomsday-ivory.vercel.app", web: "/proyectos/doomsday-web.jpg" },
+    center: { domain: "woodlandpe.com", web: "/proyectos/woodland-web.jpg", mobile: "/proyectos/woodland-celular.jpg" },
+    right: { domain: "kapital-landing-nine.vercel.app", web: "/proyectos/kapital-web.jpg", mobile: "/proyectos/kapital-celular.jpg" },
   },
-  /** Enlace al proyecto real, bajo las garantías (fuera del ejemplo ficticio). */
-  projectCard: { title: "Woodland Perú", text: "Web, asistente y sistema", tag: "Proyecto real" },
 };
 
 /* ───────────────────────── Quiénes somos ───────────────────────── */
@@ -294,26 +258,111 @@ export const services: { title: string; titleHighlight: string; aside: string; c
  * cifras de ventas ni resultados sin la validación de Woodland.
  * Capturas en /public/proyectos (tomadas de la web publicada).
  */
-export const project = {
-  label: "Proyecto real",
-  title: "Woodland Perú",
-  intro: "Tablas artesanales de teca.",
-  client: "Corporación Wood Land Peru S.A.C.",
-  context: "Hackathon Transforma+ MIPYME 2026",
-  url: "https://woodlandpe.com/",
-  urlLabel: "Ver la web",
+export type ProjectCase = {
+  id: string;
+  /** Nombre en la pestaña y en el título. */
+  name: string;
+  /** «Proyecto real» solo con permiso del cliente; si no, «Proyecto». */
+  label: string;
+  /** Línea corta junto a la etiqueta (opcional). */
+  context?: string;
+  intro: string;
+  /** Razón social, solo para lectores de pantalla. */
+  client?: string;
+  url: string;
   images: {
-    desktop: { src: "/proyectos/woodland-web.jpg", alt: "Portada de la web de Woodland Perú: una tabla de teca con carne a la parrilla y el lema «Sostenibilidad hecha lujo»" },
-    mobile: { src: "/proyectos/woodland-celular.jpg", alt: "La web de Woodland Perú vista en un celular, con el botón «Habla con Teca»" },
-    domain: "woodlandpe.com",
-  },
-  items: [
-    { key: "W", title: "Web y catálogo", text: "Colecciones y regalos." },
-    { key: "A", title: "Teca, su asistente", text: "Cotiza por chat." },
-    { key: "S", title: "Sistema interno", text: "Pedidos e inventario." },
-  ] as Array<{ key: KeyLetter; title: string; text: string }>,
+    desktop: { src: string; alt: string };
+    mobile: { src: string; alt: string };
+    /** Dirección que se muestra en la barra de la ventana. */
+    domain: string;
+  };
+  items: Array<{ key: KeyLetter; title: string; text: string }>;
+};
+
+export const projectsSection = {
+  title: "Proyectos",
+  tabsLabel: "Elige un proyecto",
+  urlLabel: "Ver la web",
   cta: "Quiero algo así",
 };
+
+/**
+ * Proyectos para mostrar, con capturas de sus webs publicadas en /public/proyectos.
+ * Solo datos verificables y visibles en la web: nada de cifras ni resultados del cliente
+ * sin su validación. El primero abre la sección.
+ */
+export const projects: ProjectCase[] = [
+  {
+    id: "woodland",
+    name: "Woodland Perú",
+    label: "Proyecto real",
+    context: "Hackathon Transforma+ MIPYME 2026",
+    intro: "Tablas artesanales de teca.",
+    client: "Corporación Wood Land Peru S.A.C.",
+    url: "https://woodlandpe.com/",
+    images: {
+      desktop: { src: "/proyectos/woodland-web.jpg", alt: "Portada de la web de Woodland Perú: una tabla de teca con carne a la parrilla y el lema «Sostenibilidad hecha lujo»" },
+      mobile: { src: "/proyectos/woodland-celular.jpg", alt: "La web de Woodland Perú vista en un celular, con el botón «Habla con Teca»" },
+      domain: "woodlandpe.com",
+    },
+    items: [
+      { key: "W", title: "Web y catálogo", text: "Colecciones y regalos." },
+      { key: "A", title: "Teca, su asistente", text: "Cotiza por chat." },
+      { key: "S", title: "Sistema interno", text: "Pedidos e inventario." },
+    ],
+  },
+  {
+    id: "kapital",
+    name: "Kapital",
+    label: "Proyecto",
+    intro: "Transporte corporativo en Lima.",
+    url: "https://kapital-landing-nine.vercel.app/",
+    images: {
+      desktop: { src: "/proyectos/kapital-web.jpg", alt: "Portada de la web de Kapital: vista aérea de Lima y el lema «Tu gente llega a tiempo»" },
+      mobile: { src: "/proyectos/kapital-celular.jpg", alt: "La web de Kapital vista en un celular, con el botón «Solicitar cotización»" },
+      domain: "kapital-landing-nine.vercel.app",
+    },
+    items: [
+      { key: "W", title: "Web corporativa", text: "Servicios y unidades." },
+      { key: "S", title: "Cotización", text: "Un botón para pedirla." },
+      { key: "D", title: "Acceso de clientes", text: "Ingreso desde la web." },
+    ],
+  },
+  {
+    id: "aula20",
+    name: "Aula 20",
+    label: "Proyecto",
+    intro: "Academia preuniversitaria en Lima y Callao.",
+    url: "https://aula20-xi.vercel.app/",
+    images: {
+      desktop: { src: "/proyectos/aula20-web.jpg", alt: "Portada de la web de Aula 20: el lema «Tú decides a dónde ingresar» y un grupo de tutores" },
+      mobile: { src: "/proyectos/aula20-celular.jpg", alt: "La web de Aula 20 vista en un celular, con el botón «Quiero matricularme»" },
+      domain: "aula20-xi.vercel.app",
+    },
+    items: [
+      { key: "W", title: "Web de la academia", text: "Ciclos, sedes y docentes." },
+      { key: "A", title: "Matrícula por WhatsApp", text: "Un toque desde el celular." },
+      { key: "D", title: "Intranet", text: "Ingreso desde la web." },
+    ],
+  },
+  {
+    id: "doomsday",
+    name: "Doomsday",
+    label: "Proyecto",
+    intro: "Maratón personal de 26 títulos.",
+    url: "https://doomsday-ivory.vercel.app/",
+    images: {
+      desktop: { src: "/proyectos/doomsday-web.jpg", alt: "Portada de la web «El camino a Doomsday»: una maratón de 26 títulos con sus carátulas" },
+      mobile: { src: "/proyectos/doomsday-celular.jpg", alt: "La web de la maratón vista en un celular, con el botón «Comenzar maratón»" },
+      domain: "doomsday-ivory.vercel.app",
+    },
+    items: [
+      { key: "W", title: "Web de la maratón", text: "26 títulos en orden." },
+      { key: "S", title: "Mi progreso", text: "Marca lo que ya viste." },
+      { key: "D", title: "Cronología", text: "El orden para verlos." },
+    ],
+  },
+];
 
 /* ───────────────────────── Cómo trabajamos ───────────────────────── */
 

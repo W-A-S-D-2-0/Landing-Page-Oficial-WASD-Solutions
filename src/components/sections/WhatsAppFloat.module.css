@@ -11,17 +11,28 @@
 .button {
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
   background: var(--whatsapp);
-  color: #062b14;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.3);
-  transition: transform 200ms var(--ease-state);
+  color: #fff;
+  box-shadow:
+    0 0 0 4px rgb(255 255 255 / 0.9),
+    0 10px 26px rgb(18 140 70 / 0.45);
+  transition:
+    transform 250ms var(--ease-out),
+    box-shadow 250ms var(--ease-out);
 }
 
 .button:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow:
+    0 0 0 4px rgb(255 255 255 / 0.95),
+    0 16px 32px rgb(18 140 70 / 0.5);
+}
+
+.button:active {
+  transform: scale(0.96);
 }
 
 .bubble {

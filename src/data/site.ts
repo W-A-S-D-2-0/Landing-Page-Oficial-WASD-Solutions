@@ -19,7 +19,7 @@ export const site = {
      * Número de WhatsApp en formato internacional, solo dígitos (51 + 9 dígitos).
      * Configúralo con NEXT_PUBLIC_WHATSAPP_NUMBER. [WHATSAPP]
      */
-    whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "51900000000",
+    whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "51906916715",
     /** Cómo se muestra el número en pantalla. */
     whatsappDisplay: "[WHATSAPP]",
     email: "[EMAIL]",

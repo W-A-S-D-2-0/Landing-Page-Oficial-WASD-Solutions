@@ -53,7 +53,7 @@ export function WhatsAppFloat() {
         data-track-label="flotante"
         className={styles.button}
       >
-        <WhatsAppIcon size={26} />
+        <WhatsAppIcon size={34} />
       </a>
     </div>
   );

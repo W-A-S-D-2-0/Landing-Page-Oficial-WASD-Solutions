@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { footer } from "@/data/content";
-import { isPlaceholder, safeHref, site } from "@/data/site";
+import { isPlaceholder, site } from "@/data/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Logo } from "@/components/ui/Logo";
 import styles from "./Footer.module.css";
@@ -40,16 +40,15 @@ export function Footer() {
             <ul>
               <li>
                 <a href={whatsappUrl({ type: "general" })} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="footer">
-                  WhatsApp {site.contact.whatsappDisplay}
+                  WhatsApp
+                  {!isPlaceholder(site.contact.whatsappDisplay) && ` ${site.contact.whatsappDisplay}`}
                 </a>
               </li>
-              <li>
-                {isPlaceholder(site.contact.email) ? (
-                  <span>{site.contact.email}</span>
-                ) : (
+              {!isPlaceholder(site.contact.email) && (
+                <li>
                   <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
-                )}
-              </li>
+                </li>
+              )}
               <li>{site.contact.city}</li>
               {socials.map((s) => (
                 <li key={s.label}>
@@ -69,18 +68,21 @@ export function Footer() {
                   <Link href={link.href}>{link.label}</Link>
                 </li>
               ))}
-              <li>
-                <a href={safeHref(site.legal.complaintsBookUrl)} className={styles.complaints}>
-                  {footer.complaintsBook}
-                </a>
-              </li>
+              {!isPlaceholder(site.legal.complaintsBookUrl) && (
+                <li>
+                  <a href={site.legal.complaintsBookUrl} className={styles.complaints}>
+                    {footer.complaintsBook}
+                  </a>
+                </li>
+              )}
             </ul>
           </nav>
         </div>
 
         <div className={styles.bottom}>
           <p>
-            © {year} {site.legal.businessName} · RUC {site.legal.ruc}. {footer.rights}
+            © {year} {isPlaceholder(site.legal.businessName) ? site.name : site.legal.businessName}
+            {!isPlaceholder(site.legal.ruc) && ` · RUC ${site.legal.ruc}`}. {footer.rights}
           </p>
         </div>
       </div>

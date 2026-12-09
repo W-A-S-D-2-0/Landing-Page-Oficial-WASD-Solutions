@@ -38,7 +38,7 @@ Todo el contenido está en `src/data/`. **No hace falta tocar componentes.**
 | Archivo | Qué contiene |
 | --- | --- |
 | `src/data/site.ts` | Marca, WhatsApp, email, redes, razón social, RUC, Libro de Reclamaciones, menú y SEO |
-| `src/data/content.ts` | Textos de cada sección: header, entrada, hero, sobre nosotros, servicios, proyecto Woodland Perú, pasos y garantía, formulario de cierre, preguntas y footer. Regla: pocas palabras; que los ejemplos expliquen |
+| `src/data/content.ts` | Textos de cada sección: header, entrada, hero, sobre nosotros, servicios, proyectos, pasos y garantía, formulario de cierre, preguntas y footer. Regla: pocas palabras; que los ejemplos expliquen |
 | `src/data/faq.ts` | Preguntas frecuentes (también alimentan el JSON-LD `FAQPage`) |
 | `src/data/testimonials.ts` | Testimonios (preparado y **oculto** hasta tener datos reales) |
 
@@ -68,7 +68,9 @@ Todo el contenido está en `src/data/`. **No hace falta tocar componentes.**
 
 **Qué no se inventó:** no hay clientes, testimonios, reseñas, logos ni cifras de resultados. Las cifras visibles (48 h, 60 días, 4 servicios) son condiciones de la oferta. El único cliente que se muestra es Woodland Perú, con datos del proyecto que hicimos y capturas de su web publicada (`public/proyectos/`), sin cifras de ventas. El celular del hero y el reporte semanal dicen "Ejemplo ilustrativo".
 
-**Antes de publicar:** confirmar con Woodland Perú que autoriza mostrar su nombre y las capturas de su web.
+**Datos pendientes:** mientras sigan como [PLACEHOLDER] en `src/data/site.ts`, el pie de página oculta el correo, el número, el RUC, la razón social y el Libro de Reclamaciones (no muestra corchetes). Al poner los datos reales aparecen solos. El Libro de Reclamaciones es obligatorio por ley en Perú: hay que tenerlo antes de publicar.
+
+**Antes de publicar:** confirmar con cada proyecto de la sección (Woodland Perú, Kapital, Aula 20 y Doomsday) que autoriza mostrar su nombre y las capturas de su web. Doomsday muestra el logo y las carátulas de Marvel: conviene revisar ese uso o cambiar la captura.
 
 ---
 
@@ -77,13 +79,13 @@ Todo el contenido está en `src/data/`. **No hace falta tocar componentes.**
 | Sección | Archivo | Qué se mueve |
 | --- | --- | --- |
 | Entrada | `ui/Intro.tsx` | Pantalla petróleo de ≈2,9 s: la K de Kodena se arma, «odena» se escribe como en un teclado y entra el lema; al salir, la marca se desvanece y un círculo se abre desde el centro. Solo CSS, una vez por sesión, nunca con movimiento reducido |
-| Header | `sections/Header.tsx` | Fijo, gana fondo al bajar; interruptor de tema (el tema nuevo se abre en círculo desde el botón) y menú en celular |
-| Hero | `sections/Hero.tsx`, `HeroDemo.tsx` | Qué se lleva el cliente, botón coral a WhatsApp, enlace al proyecto real y un celular que cuenta un pedido una sola vez (web, chat con el asistente, pedido registrado y aviso). En celular empieza cuando se ve. Textos en `hero.demo`; tiempos en `HeroDemo.tsx`. Si se agrega una foto real del equipo en `hero.photo`, queda de fondo |
+| Header | `sections/Header.tsx` | Fijo: logo, enlaces en una cápsula al centro, interruptor de tema (el tema nuevo se abre en círculo) y botón «Contáctanos» a WhatsApp. Al bajar gana un fondo con borde fino. En celular, menú desplegable |
+| Hero | `sections/Hero.tsx` | Titular «Webs, agentes con IA y apps a tu medida» centrado, botón coral a WhatsApp, enlace a los proyectos y, abajo, un abanico de trabajos reales sin huecos: Doomsday a la izquierda, Woodland al centro y Kapital a la derecha; los celulares son el de Woodland y el de Kapital. Las capturas están en `public/proyectos/` y los datos en `hero.showcase` de `src/data/content.ts`. Las piezas entran una vez, de abajo hacia arriba. El margen lateral (`--gutter` en `globals.css`) es el mismo en header, portada y secciones |
 | Antes y después | `sections/BeforeAfter.tsx` | Ejemplo ilustrativo: WhatsApp lleno de mensajes sin responder frente a la web con un asistente que registra el turno |
 | Servicios | `sections/Services.tsx` | Cuatro tarjetas con ícono de línea coral, nombre claro y enlace a WhatsApp |
 | Quiénes somos | `sections/About.tsx` | Texto al costado de una sola foto del equipo; de ella cuelga una cuerda con nudos (como un quipu) con un hilo y una palabra bajo cada integrante, sin nombres ni roles. La foto es `public/equipo/equipo.webp`. La cuerda se tiende y los hilos bajan al llegar a la sección |
 | Mira cómo quedaría tu negocio | `sections/LiveDemo.tsx`, `HeroPreview.tsx` | El visitante escribe el nombre de su negocio, a qué se dedica y qué necesita (W web, A agente, S reservas y pedidos, D app) y el ejemplo se arma en vivo. Textos en `liveDemo` de `src/data/content.ts` |
-| Proyecto Woodland | `sections/Project.tsx` | Bloque petróleo con capturas reales de su web (escritorio y celular) y lo que construimos, por tecla |
+| Proyectos | `sections/Project.tsx` | Bloque petróleo con pestañas (Woodland Perú, Kapital, Aula 20 y Doomsday): capturas de sus webs publicadas (escritorio y celular), lo que contiene cada una y un enlace para verla. Los proyectos están en `projects` de `src/data/content.ts` y las capturas en `public/proyectos/` |
 | Así trabajamos | `sections/HowItWorks.tsx` | La línea de pasos se dibuja y los pasos entran uno a uno; garantía de 60 días en una franja |
 | Preguntas, Formulario (cierre), Footer | `sections/*.tsx` | Títulos que suben desde una máscara y bloques que aparecen al entrar en pantalla |
 
