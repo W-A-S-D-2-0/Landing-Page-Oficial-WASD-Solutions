@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import { usePathname } from "next/navigation";
+import type { CSSProperties, MouseEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { header } from "@/data/content";
 import { site } from "@/data/site";
@@ -32,6 +33,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [indicator, setIndicator] = useState<Indicator | null>(null);
+  const pathname = usePathname();
   const listRef = useRef<HTMLUListElement>(null);
   const hovering = useRef(false);
 
@@ -50,6 +52,16 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  /** En la portada, el logo sube al inicio (el enlace a «/» no se mueve si ya estás en «/»). */
+  const goHome = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (pathname !== "/") return;
+    event.preventDefault();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    history.replaceState(null, "", "/");
+    setOpen(false);
+  };
 
   /** Lleva el fondo deslizante al enlace dado (o lo oculta). */
   const moveTo = useCallback((element: Element | null | undefined) => {
@@ -86,7 +98,7 @@ export function Header() {
   return (
     <header className={styles.header} data-scrolled={scrolled || open ? "" : undefined}>
       <div className={styles.bar}>
-        <Link href="/" className={styles.brand} aria-label={`${site.name}, ir al inicio`}>
+        <Link href="/" className={styles.brand} aria-label={`${site.name}, ir al inicio`} onClick={goHome}>
           <Logo width={146} />
         </Link>
 

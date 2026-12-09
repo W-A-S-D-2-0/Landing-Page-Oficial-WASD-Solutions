@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.seo.title,
     description: site.seo.description,
-    images: [{ url: site.seo.ogImage, width: 1200, height: 630, alt: "Kodena: soluciones digitales para tu negocio" }],
+    images: [{ url: site.seo.ogImage, width: 1200, height: 630, alt: "Kodena: soluciones digitales para tu proyecto" }],
   },
   twitter: {
     card: "summary_large_image",

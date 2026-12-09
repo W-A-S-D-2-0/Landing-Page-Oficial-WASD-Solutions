@@ -120,26 +120,26 @@ export type HeroService = {
 export const liveDemo = {
   /** Etiqueta sobre la vista previa. */
   live: "En vivo",
-  title: "Mira cómo quedaría tu negocio",
+  title: "Mira cómo quedaría tu proyecto",
   subtitle: "Escribe tu nombre y míralo.",
   fields: {
-    name: { label: "¿Cómo se llama tu negocio?", placeholder: "Ej.: Dulce Antojo" },
+    name: { label: "¿Cómo se llama tu proyecto?", placeholder: "Ej.: Dulce Antojo" },
     description: { label: "¿A qué se dedica?", placeholder: "Ej.: Repostería artesanal con delivery en Surco" },
     service: { label: "¿Qué necesitas?" },
   },
   defaults: {
-    name: "Tu negocio",
-    description: "Lo que hace tu negocio, contado en una línea",
+    name: "Tu proyecto",
+    description: "Lo que hace tu proyecto, contado en una línea",
   },
-  primaryCta: "Quiero esto para mi negocio",
+  primaryCta: "Quiero esto para mi proyecto",
   note: "Ejemplo ilustrativo.",
   previewLabel: "Vista previa que se arma en vivo",
   readyLabel: "Lista para publicar",
-  defaultDomain: "tunegocio.pe",
+  defaultDomain: "tumarca.pe",
 
   services: [
     { key: "W", chip: "Página web", name: "una página web", steps: ["Tu marca", "Portada", "Servicios", "Botón de WhatsApp", "Lista"] },
-    { key: "A", chip: "Agentes especializados", name: "un agente especializado en mi negocio", steps: ["Tu marca", "Lo que sabe", "Respuestas", "Acciones", "Listo"] },
+    { key: "A", chip: "Agentes especializados", name: "un agente especializado en mi proyecto", steps: ["Tu marca", "Lo que sabe", "Respuestas", "Acciones", "Listo"] },
     { key: "S", chip: "Reservas y pedidos", name: "un sistema de reservas y pedidos", steps: ["Tu marca", "Resumen del día", "Agenda", "Pagos y avisos", "Lista"] },
     { key: "D", chip: "App web o móvil", name: "una app web o móvil", steps: ["Tu marca", "Pantallas", "Catálogo", "Notificaciones", "Lista"] },
   ] as HeroService[],
@@ -167,7 +167,7 @@ export const liveDemo = {
       specialty: "Experto en",
       training: "Aprendiendo…",
       online: "En línea",
-      knowledgeLabel: "Aprendió de tu negocio",
+      knowledgeLabel: "Aprendió de tu proyecto",
       knowledge: ["Servicios", "Precios", "Horarios", "Preguntas frecuentes"],
       customer1: "Hola, ¿me ayudas a elegir?",
       /** La respuesta se arma con el nombre del negocio. */
@@ -204,7 +204,7 @@ export const liveDemo = {
 
 /** Pantalla de entrada. */
 export const intro = {
-  tagline: "Soluciones digitales para tu negocio",
+  tagline: "Soluciones digitales para tu proyecto",
 };
 
 /* ───────────────────────── Servicios ───────────────────────── */
@@ -220,7 +220,7 @@ export type Service = {
 
 export const services: { title: string; titleHighlight: string; aside: string; cta: string; items: Service[] } = {
   title: "Lo que hacemos por",
-  titleHighlight: "tu negocio",
+  titleHighlight: "tu proyecto",
   aside: "",
   cta: "Preguntar",
   items: [
@@ -392,10 +392,10 @@ export const leadForm = {
   orWhatsapp: "¿Prefieres escribirnos directo?",
   whatsappCta: "Abrir WhatsApp",
   submit: "Quiero mi demo",
-  businessTypes: ["Cafetería", "Restaurante", "Peluquería o barbería", "Consultorio", "Tienda", "Otro negocio"],
+  businessTypes: ["Cafetería", "Restaurante", "Peluquería o barbería", "Consultorio", "Tienda", "Otro tipo de proyecto"],
   labels: {
     name: "Tu nombre",
-    business: "Nombre del negocio",
+    business: "Nombre de tu proyecto o marca",
     businessType: "Rubro",
     businessTypePlaceholder: "Elige tu rubro",
     whatsapp: "Tu WhatsApp",
@@ -407,7 +407,7 @@ export const leadForm = {
     name: "Lucía",
     business: "Café del Parque",
     whatsapp: "987 654 321",
-    link: "instagram.com/tunegocio",
+    link: "instagram.com/tumarca",
   },
   success: {
     title: "Listo.",
@@ -427,14 +427,14 @@ export const faqSection = {
 
 /** Globito del botón flotante de WhatsApp (aparece una sola vez por visita). */
 export const whatsappBubble = {
-  text: "¿Te ayudamos con tu negocio?",
+  text: "¿Te ayudamos con tu proyecto?",
   close: "Cerrar mensaje",
   label: "Escríbenos por WhatsApp",
   delayMs: 12000,
 };
 
 export const footer = {
-  phrase: "Soluciones digitales para tu negocio.",
+  phrase: "Soluciones digitales para tu proyecto.",
   columns: { site: "Sitio", contact: "Contacto", legal: "Legal" },
   demoLink: "Pide tu demo",
   legalLinks: [
