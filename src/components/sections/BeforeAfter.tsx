@@ -29,6 +29,8 @@ export function BeforeAfter() {
   const [revealed, setRevealed] = useState(true);
   const touched = useRef(false);
   const stage = useRef<HTMLDivElement>(null);
+  const compare = useRef<HTMLDivElement>(null);
+  const stageSeen = useRef(false);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -48,10 +50,31 @@ export function BeforeAfter() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
+        stageSeen.current = true;
         observer.disconnect();
         setPhase("play");
       },
       { threshold: 0.55 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [phase]);
+
+  // Si alguien llega directo a los textos (por un enlace, o saltando), sin haber visto el celular,
+  // no se queda esperando una historia: todo aparece ya terminado.
+  useEffect(() => {
+    const node = compare.current;
+    if (phase !== "armed" || !node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || stageSeen.current) return;
+        touched.current = true;
+        setPos(REST);
+        setRevealed(true);
+        setPhase("static");
+        observer.disconnect();
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -89,7 +112,7 @@ export function BeforeAfter() {
           </h2>
         </header>
 
-        <div className={styles.compare} data-phase={phase} data-revealed={revealed ? "" : undefined}>
+        <div className={styles.compare} ref={compare} data-phase={phase} data-revealed={revealed ? "" : undefined}>
           <span className={styles.leafA} aria-hidden="true" />
           <span className={styles.leafB} aria-hidden="true" />
           <div className={`${styles.col} ${styles.left}`}>

@@ -1,10 +1,94 @@
 import type { CSSProperties } from "react";
-import { serviceIcons, services } from "@/data/content";
+import { serviceDemos, services, type Service } from "@/data/content";
 import { whatsappUrl } from "@/lib/whatsapp";
-import { ArrowRight, LineIcon } from "@/components/ui/Icons";
+import { ArrowRight, Check } from "@/components/ui/Icons";
 import styles from "./Services.module.css";
 
-/** Los cuatro servicios en tarjetas con ícono de línea coral y nombre claro. */
+/** Miniatura animada de cada servicio: se arma una sola vez al aparecer la tarjeta. */
+function Mock({ kind }: { kind: Service["key"] }) {
+  const demo = serviceDemos;
+  if (kind === "W") {
+    return (
+      <div className={`${styles.mock} ${styles.mockWeb}`} aria-hidden="true">
+        <div className={styles.window}>
+          <p className={styles.bar}>
+            <i />
+            <i />
+            <i />
+            <span>
+              <em>{demo.web.url}</em>
+            </span>
+          </p>
+          <div className={styles.page}>
+            <b>{demo.web.title}</b>
+            <span className={styles.hero} />
+            <p className={styles.tiles}>
+              {demo.web.products.map((name, index) => (
+                <span key={name} style={{ "--k": index } as CSSProperties}>
+                  {name}
+                </span>
+              ))}
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  if (kind === "A") {
+    return (
+      <div className={`${styles.mock} ${styles.mockChat}`} aria-hidden="true">
+        <p className={styles.mine}>{demo.agent.ask}</p>
+        <div className={styles.reply}>
+          <p className={styles.typing}>
+            <i />
+            <i />
+            <i />
+          </p>
+          <p className={styles.theirs}>{demo.agent.reply}</p>
+        </div>
+      </div>
+    );
+  }
+  if (kind === "S") {
+    return (
+      <div className={`${styles.mock} ${styles.mockBooking}`} aria-hidden="true">
+        <p className={styles.dayHead}>
+          <b>{demo.booking.day}</b>
+        </p>
+        <p className={styles.week}>
+          {demo.booking.weekdays.map((day, index) => (
+            <span key={`${day}-${index}`}>{day}</span>
+          ))}
+        </p>
+        <p className={styles.days}>
+          {Array.from({ length: 14 }, (_, index) => (
+            <i key={index} data-on={index === 9 ? "" : undefined} />
+          ))}
+        </p>
+        <p className={styles.slot}>
+          <Check size={13} />
+          {demo.booking.slot}
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div className={`${styles.mock} ${styles.mockApp}`} aria-hidden="true">
+      <div className={styles.notice}>
+        <span className={styles.noticeIcon}>
+          <Check size={14} />
+        </span>
+        <span>
+          <b>{demo.app.title}</b>
+          {demo.app.text}
+        </span>
+      </div>
+      <span className={styles.accept}>{demo.app.button}</span>
+    </div>
+  );
+}
+
+/** Los cuatro servicios: cada tarjeta muestra, en miniatura, lo que hace. */
 export function Services() {
   return (
     <section id="servicios" className="section" aria-labelledby="servicios-title">
@@ -23,9 +107,7 @@ export function Services() {
         <ul className={styles.grid}>
           {services.items.map((item, i) => (
             <li key={item.key} className={styles.card} data-reveal="" style={{ "--reveal-delay": `${i * 90}ms` } as CSSProperties}>
-              <span className={styles.icon}>
-                <LineIcon name={serviceIcons[item.key]} size={28} />
-              </span>
+              <Mock kind={item.key} />
               <h3 className={styles.name}>{item.name}</h3>
               <p className={styles.desc}>{item.description}</p>
               <ul className={styles.tags}>

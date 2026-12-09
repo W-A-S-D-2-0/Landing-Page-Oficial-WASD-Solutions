@@ -103,7 +103,7 @@ export const beforeAfter = {
     title: "Atiende aunque estés ocupado",
     items: ["Te encuentran en Google", "Responde al instante"],
     /** Tarjeta que aparece cuando el deslizador descubre la web. */
-    card: { label: "Atendido", title: "Al instante", sub: "Turno para mañana, 10:00 a. m." },
+    card: { label: "Atendido", title: "Al instante", sub: "Turno: mañana, 10 a. m." },
     phone: {
       name: "Taller Rápido",
       cover: "Mecánica y mantenimiento en San Miguel",
@@ -237,6 +237,14 @@ export type Service = {
   description: string;
   /** Lo que incluye, en etiquetas cortas. */
   tags: string[];
+};
+
+/** Textos de las miniaturas animadas de cada servicio (ilustrativas). */
+export const serviceDemos = {
+  web: { url: "tumarca.pe", title: "Tu marca", products: ["Torta", "Café", "Caja"] },
+  agent: { ask: "¿Hacen tortas para el sábado?", reply: "¡Sí! ¿Para cuántas personas?" },
+  booking: { day: "Sábado", slot: "Mesa para 4 · 8:00 p. m.", weekdays: ["L", "M", "M", "J", "V", "S", "D"] },
+  app: { title: "Pedido registrado", text: "Torta de chocolate, 15 personas", button: "Aceptar" },
 };
 
 export const services: { title: string; titleHighlight: string; aside: string; cta: string; items: Service[] } = {
