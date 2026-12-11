@@ -16,6 +16,49 @@
     box-shadow 300ms var(--ease-out);
 }
 
+/* Tecla del servicio (W, A, S, D): guiño a WASD Solutions; se hunde al pasar el mouse */
+.card {
+  position: relative;
+}
+
+.key {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow:
+    inset 0 0 0 1px var(--border-strong),
+    0 3px 0 var(--border-strong);
+  color: var(--text);
+  font: 800 15px/1 var(--font-body);
+  transition:
+    transform 150ms var(--ease-state),
+    box-shadow 150ms var(--ease-state);
+}
+
+:global(.js) .card:global(.is-visible) .key {
+  animation: keyPress 0.45s ease calc(0.4s + var(--n) * 0.25s) both;
+}
+
+@keyframes keyPress {
+  50% {
+    transform: translateY(3px);
+    box-shadow: inset 0 0 0 1px var(--accent-strong);
+    color: var(--accent-strong);
+  }
+}
+
+.card:hover .key {
+  transform: translateY(3px);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
 .card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-card);
@@ -28,7 +71,7 @@
   overflow: hidden;
   padding: 14px;
   border-radius: 16px;
-  background: var(--accent-soft);
+  background: #fde6e0;
   color: #123b49;
   font-size: 12.5px;
   line-height: 1.35;

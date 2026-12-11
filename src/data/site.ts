@@ -27,7 +27,8 @@ export const site = {
   },
 
   social: [
-    { label: "Instagram", href: "[URL INSTAGRAM]" },
+    /** soon: se muestra atenuado con «Muy pronto» mientras no haya enlace real. */
+    { label: "Instagram", href: "[URL INSTAGRAM]", soon: true },
     { label: "Facebook", href: "[URL FACEBOOK]" },
     { label: "TikTok", href: "[URL TIKTOK]" },
     { label: "LinkedIn", href: "[URL LINKEDIN]" },

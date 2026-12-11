@@ -1,5 +1,5 @@
 .footer {
-  padding: 80px 0 32px;
+  padding: 64px 0 24px;
   background: var(--deep-device);
   color: var(--deep-text);
   --text-muted: var(--deep-muted);
@@ -9,8 +9,69 @@
 
 .top {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
   gap: 40px;
+}
+
+/* ───────── Contacto en píldoras: icono redondo + texto ───────── */
+
+.col .pills {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.col .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 5px 18px 5px 5px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px var(--deep-border);
+  color: var(--deep-text);
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    background-color 200ms var(--ease-state),
+    transform 250ms var(--ease-out);
+}
+
+.col a.pill:hover {
+  background: rgb(255 255 255 / 0.12);
+  color: var(--deep-text);
+  transform: translateX(3px);
+}
+
+.pillIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--logo-coral);
+  color: #fff;
+}
+
+.soon {
+  color: var(--deep-muted);
+}
+
+.soon .pillIcon {
+  background: rgb(255 255 255 / 0.1);
+  color: var(--deep-muted);
+}
+
+.soon em {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--logo-peach);
+  color: #123b49;
+  font-size: 11.5px;
+  font-style: normal;
+  font-weight: 800;
 }
 
 .brand {
@@ -23,6 +84,68 @@
   font-size: 16.5px;
   line-height: 1.5;
   color: var(--text-muted);
+}
+
+/* Teclas W, A, S, D en su posición de teclado; se presionan una tras otra, despacio y sin fin */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, 26px);
+  gap: 4px;
+  margin-top: 22px;
+}
+
+.keys kbd {
+  display: grid;
+  place-items: center;
+  height: 26px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow:
+    inset 0 0 0 1px var(--deep-border),
+    0 3px 0 rgb(255 255 255 / 0.1);
+  color: var(--deep-muted);
+  font: 700 13px/1 var(--font-body);
+  animation: keyTap 6s ease-in-out calc(1s + var(--n) * 0.45s) infinite;
+}
+
+/* W arriba al centro; A, S y D abajo, como en el teclado */
+.keys kbd:nth-child(1) {
+  grid-area: 1 / 2;
+}
+
+.keys kbd:nth-child(2) {
+  grid-area: 2 / 1;
+}
+
+.keys kbd:nth-child(3) {
+  grid-area: 2 / 2;
+}
+
+.keys kbd:nth-child(4) {
+  grid-area: 2 / 3;
+}
+
+@keyframes keyTap {
+  0%,
+  8%,
+  100% {
+    transform: none;
+    box-shadow:
+      inset 0 0 0 1px var(--deep-border),
+      0 3px 0 rgb(255 255 255 / 0.1);
+    color: var(--deep-muted);
+  }
+  4% {
+    transform: translateY(3px);
+    box-shadow: inset 0 0 0 1px var(--logo-coral);
+    color: var(--logo-peach);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keys kbd {
+    animation: none;
+  }
 }
 
 .colTitle {
@@ -55,16 +178,47 @@
   text-underline-offset: 3px;
 }
 
+.plain {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .bottom {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 48px;
-  padding-top: 20px;
+  margin-top: 36px;
+  padding-top: 18px;
+  /* Deja libre el botón flotante de WhatsApp */
+  padding-right: 84px;
   border-top: 1px solid var(--border);
   font-size: 15px;
   color: var(--text-muted);
+}
+
+.made {
+  color: var(--deep-muted);
+}
+
+.top2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--deep-text);
+}
+
+.top2 svg {
+  transform: rotate(-90deg);
+  transition: transform 250ms var(--ease-out);
+}
+
+.top2:hover svg {
+  transform: rotate(-90deg) translateX(3px);
 }
 
 @media (max-width: 900px) {
