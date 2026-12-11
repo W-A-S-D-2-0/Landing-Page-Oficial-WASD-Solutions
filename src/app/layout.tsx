@@ -4,6 +4,7 @@ import { site } from "@/data/site";
 import { Analytics } from "@/components/Analytics";
 import { Intro } from "@/components/ui/Intro";
 import { RevealObserver } from "@/components/ui/RevealObserver";
+import { EasterEggs } from "@/components/ui/EasterEggs";
 import { themeInitScript } from "@/components/ui/ThemeToggle";
 import { TrackClicks } from "@/components/ui/TrackClicks";
 import "./globals.css";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {children}
         <RevealObserver />
+        <EasterEggs />
         <TrackClicks />
         <Analytics />
       </body>

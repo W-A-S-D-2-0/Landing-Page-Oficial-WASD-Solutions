@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 /**
  * Activa la aparición suave de los elementos con [data-reveal] cuando entran
@@ -9,10 +10,16 @@ import { useEffect } from "react";
  *
  * Los títulos con data-reveal="mask" empiezan recortados por completo, y el
  * navegador no los cuenta como visibles: por eso se observa su contenedor.
+ *
+ * Vuelve a buscar elementos en cada cambio de página (por ejemplo, al volver al
+ * inicio desde la 404 o desde una página legal sin recargar); si no, las
+ * secciones nuevas se quedaban ocultas.
  */
 export function RevealObserver() {
+  const pathname = usePathname();
+
   useEffect(() => {
-    const items = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const items = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-visible)"));
     if (!("IntersectionObserver" in window)) {
       items.forEach((el) => el.classList.add("is-visible"));
       return;
@@ -35,7 +42,7 @@ export function RevealObserver() {
     );
     targets.forEach((_, target) => observer.observe(target));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   return null;
 }

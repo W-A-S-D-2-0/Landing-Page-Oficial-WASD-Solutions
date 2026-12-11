@@ -1,0 +1,30 @@
+.page {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding-block: 56px 96px;
+  text-align: center;
+}
+
+.code {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 12vw, 120px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--accent-strong);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.text {
+  max-width: 34rem;
+  margin-bottom: 12px;
+  font-size: 19px;
+  color: var(--text-muted);
+}
