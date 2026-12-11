@@ -457,6 +457,8 @@ export const faqSection = {
 /** Globito del botón flotante de WhatsApp (aparece una sola vez por visita). */
 export const whatsappBubble = {
   text: "¿Te ayudamos con tu proyecto?",
+  /** Texto que se despliega junto al logo al pasar el mouse. */
+  hover: "Escríbenos",
   close: "Cerrar mensaje",
   label: "Escríbenos por WhatsApp",
   delayMs: 12000,
@@ -464,8 +466,10 @@ export const whatsappBubble = {
 
 export const footer = {
   phrase: "Soluciones digitales para tu proyecto.",
-  columns: { site: "Sitio", contact: "Contacto", legal: "Legal" },
-  demoLink: "Pide tu demo",
+  soon: "Muy pronto",
+  madeIn: "Hecho en Lima, Perú",
+  backToTop: "Volver arriba",
+  columns: { contact: "Contacto", legal: "Legal" },
   legalLinks: [
     { label: "Política de privacidad", href: "/privacidad/" },
     { label: "Términos y condiciones", href: "/terminos/" },

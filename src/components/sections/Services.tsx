@@ -107,6 +107,9 @@ export function Services() {
         <ul className={styles.grid}>
           {services.items.map((item, i) => (
             <li key={item.key} className={styles.card} data-reveal="" style={{ "--reveal-delay": `${i * 90}ms` } as CSSProperties}>
+              <kbd className={styles.key} aria-hidden="true" style={{ "--n": i } as CSSProperties}>
+                {item.key}
+              </kbd>
               <Mock kind={item.key} />
               <h3 className={styles.name}>{item.name}</h3>
               <p className={styles.desc}>{item.description}</p>

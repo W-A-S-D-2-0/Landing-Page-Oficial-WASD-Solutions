@@ -53,7 +53,10 @@ export function WhatsAppFloat() {
         data-track-label="flotante"
         className={styles.button}
       >
-        <WhatsAppIcon size={34} />
+        <WhatsAppIcon size={28} />
+        <span className={styles.label} aria-hidden="true">
+          {whatsappBubble.hover}
+        </span>
       </a>
     </div>
   );

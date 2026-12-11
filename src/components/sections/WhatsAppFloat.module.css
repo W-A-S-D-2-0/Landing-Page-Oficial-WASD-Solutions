@@ -8,31 +8,75 @@
   gap: 10px;
 }
 
+/* Logo de WhatsApp compacto; al pasar el mouse se despliega «Escríbenos» */
 .button {
-  display: grid;
-  place-items: center;
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  height: 54px;
+  padding: 0 13px;
+  border-radius: 999px;
   background: var(--whatsapp);
   color: #fff;
-  box-shadow:
-    0 0 0 4px rgb(255 255 255 / 0.9),
-    0 10px 26px rgb(18 140 70 / 0.45);
+  box-shadow: 0 8px 20px rgb(18 140 70 / 0.35);
   transition:
     transform 250ms var(--ease-out),
     box-shadow 250ms var(--ease-out);
 }
 
-.button:hover {
-  transform: translateY(-3px) scale(1.05);
-  box-shadow:
-    0 0 0 4px rgb(255 255 255 / 0.95),
-    0 16px 32px rgb(18 140 70 / 0.5);
+.button svg {
+  flex: none;
+  transition: transform 400ms var(--ease-out);
+}
+
+.label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 700;
+  opacity: 0;
+  transition:
+    max-width 350ms var(--ease-out),
+    margin 350ms var(--ease-out),
+    opacity 250ms var(--ease-state);
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgb(18 140 70 / 0.45);
+}
+
+.button:hover svg,
+.button:focus-visible svg {
+  transform: rotate(-12deg) scale(1.08);
+}
+
+.button:hover .label,
+.button:focus-visible .label {
+  max-width: 120px;
+  margin: 0 6px 0 10px;
+  opacity: 1;
 }
 
 .button:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
+}
+
+/* Al entrar a la página, un solo saludo suave */
+@media (prefers-reduced-motion: no-preference) {
+  .button svg {
+    animation: hello 900ms var(--ease-out) 3s both;
+  }
+}
+
+@keyframes hello {
+  30% {
+    transform: rotate(-14deg);
+  }
+  60% {
+    transform: rotate(10deg);
+  }
 }
 
 .bubble {
