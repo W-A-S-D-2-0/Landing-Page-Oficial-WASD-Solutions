@@ -21,8 +21,8 @@ export default function Home() {
         <BeforeAfter />
         <Services />
         <LiveDemo />
-        <About />
         <Project />
+        <About />
         <HowItWorks />
         <Faq />
         <LeadForm />
