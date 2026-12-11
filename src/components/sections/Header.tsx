@@ -37,6 +37,9 @@ export function Header() {
   const listRef = useRef<HTMLUListElement>(null);
   const hovering = useRef(false);
 
+  // En la portada, solo el ancla: «/#id» desde «/?fbclid=…» cambia de página y Next no baja a la sección.
+  const sectionHref = (href: string) => (pathname === "/" ? href.replace(/^\//, "") : href);
+
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > SCROLLED_AFTER);
@@ -114,7 +117,7 @@ export function Header() {
               return (
                 <li key={item.href} style={{ "--i": index } as CSSProperties}>
                   <Link
-                    href={item.href}
+                    href={sectionHref(item.href)}
                     data-id={id}
                     aria-current={active === id ? "location" : undefined}
                     onMouseEnter={(e) => {
@@ -164,7 +167,7 @@ export function Header() {
           <ul>
             {site.nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} onClick={() => setOpen(false)}>
+                <Link href={sectionHref(item.href)} onClick={() => setOpen(false)}>
                   {item.label}
                 </Link>
               </li>
