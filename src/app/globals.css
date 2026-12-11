@@ -175,7 +175,7 @@ body {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 16px);
+  scroll-padding-top: var(--header-h);
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
 }
