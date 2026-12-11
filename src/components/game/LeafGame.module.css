@@ -1,0 +1,141 @@
+.game {
+  display: grid;
+  gap: 16px;
+  width: min(640px, 100%);
+}
+
+.stage {
+  position: relative;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 24px;
+  background:
+    radial-gradient(var(--border) 1.5px, transparent 1.5px) 0 0 / 28px 28px,
+    var(--surface);
+  box-shadow:
+    inset 0 0 0 1px var(--border),
+    var(--shadow-card);
+  cursor: grab;
+  /* Arrastrar el dedo mueve la K, no la página */
+  touch-action: none;
+  user-select: none;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.stage i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 30% 70% 30% 70%;
+  opacity: 0;
+  will-change: transform;
+}
+
+.coral {
+  background: var(--logo-coral);
+}
+
+.peach {
+  background: var(--logo-peach);
+}
+
+.player {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  will-change: transform;
+}
+
+.hint {
+  position: absolute;
+  inset: 22px 0 auto;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.win {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent-strong);
+  animation: winIn 0.5s var(--ease-out) both;
+}
+
+.win span {
+  animation: house 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes winIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes house {
+  from {
+    transform: scale(0.3);
+  }
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+.progress strong {
+  color: var(--accent-strong);
+}
+
+.pips {
+  display: flex;
+  gap: 5px;
+}
+
+.pips i {
+  width: 18px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  transition: background-color 300ms var(--ease-out);
+}
+
+.pips i[data-on] {
+  background: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .stage {
+    height: 320px;
+  }
+
+  .pips i {
+    width: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .win,
+  .win span {
+    animation: none;
+  }
+}

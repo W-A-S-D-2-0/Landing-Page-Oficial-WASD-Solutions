@@ -499,13 +499,14 @@ export const consoleHello = {
   text: "¿Curioseando el código? Nosotros también. Si quieres algo así para tu proyecto, escríbenos por WhatsApp.",
 };
 
-/** Página 404: la K vuelve a casa con W, A, S y D. */
+/** Página 404: la K atrapa hojas y vuelve a casa. */
 export const notFound = {
   title: "Esta página no existe",
-  text: "Pero puedes volver jugando: lleva la K hasta la casa con W, A, S y D, o con las flechas.",
-  touch: "En el celular, usa los botones.",
-  win: "¡Llegaste! Te llevamos al inicio…",
+  text: "Pero puedes volver jugando: atrapa 10 hojas con la K y te llevamos al inicio.",
+  start: "Mueve el mouse o arrastra el dedo. En el teclado, A y D.",
+  win: "¡Listo! Te llevamos al inicio…",
   home: "Volver al inicio",
-  gameLabel: "Juego: mueve la K hasta la casa para volver al inicio",
-  buttons: { up: "Arriba", left: "Izquierda", down: "Abajo", right: "Derecha" },
+  leaves: "Hojas",
+  of: "de",
+  gameLabel: "Juego: mueve la K de lado a lado para atrapar 10 hojas y volver al inicio",
 };

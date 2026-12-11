@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "@/data/content";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
-import { KeyGame } from "@/components/game/KeyGame";
+import { LeafGame } from "@/components/game/LeafGame";
 import styles from "./not-found.module.css";
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export default function NotFound() {
         </span>
         <h1 className={styles.title}>{notFound.title}</h1>
         <p className={styles.text}>{notFound.text}</p>
-        <KeyGame />
+        <LeafGame />
         <Link href="/" className="btn btn-outline">
           {notFound.home}
         </Link>
