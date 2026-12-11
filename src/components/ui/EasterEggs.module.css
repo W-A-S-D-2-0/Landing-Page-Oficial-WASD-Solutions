@@ -1,0 +1,34 @@
+/* Lluvia de hojas del isotipo (solo al teclear W, A, S y D) */
+.rain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rain i {
+  position: absolute;
+  top: -40px;
+  border-radius: 30% 70% 30% 70%;
+  opacity: 0.9;
+  animation: fall var(--duration) cubic-bezier(0.45, 0, 0.7, 1) var(--delay) both;
+}
+
+.coral {
+  background: var(--logo-coral);
+}
+
+.peach {
+  background: var(--logo-peach);
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(0) rotate(0deg) skewX(-30deg);
+  }
+  to {
+    transform: translateY(110vh) rotate(var(--spin)) skewX(-30deg);
+    opacity: 0.2;
+  }
+}

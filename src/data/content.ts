@@ -452,6 +452,18 @@ export const faqSection = {
   title: "Preguntas frecuentes",
   more: "¿Otra duda?",
   moreCta: "Escríbenos",
+  /** Chat de la derecha: tocas una pregunta y Kodena la responde. */
+  chat: {
+    name: "Kodena",
+    status: "en línea",
+    typing: "escribiendo…",
+    greeting: "¡Hola! Toca una pregunta y te respondo al toque.",
+    hint: "Elige una pregunta de la lista",
+    done: "¿Te quedó otra duda? Escríbenos y te respondemos por WhatsApp.",
+    doneCta: "Escribir por WhatsApp",
+  },
+  progress: { label: "Resueltas", of: "de" },
+  listLabel: "Preguntas",
 };
 
 /** Globito del botón flotante de WhatsApp (aparece una sola vez por visita). */
@@ -477,4 +489,23 @@ export const footer = {
   ],
   complaintsBook: "Libro de Reclamaciones",
   rights: "Todos los derechos reservados.",
+};
+
+/* ───────────────────────── Detalles escondidos ───────────────────────── */
+
+/** Mensaje para quien abre la consola del navegador (F12). */
+export const consoleHello = {
+  title: "kodena",
+  text: "¿Curioseando el código? Nosotros también. Si quieres algo así para tu proyecto, escríbenos por WhatsApp.",
+};
+
+/** Página 404: la K vuelve a casa con W, A, S y D. */
+export const notFound = {
+  title: "Esta página no existe",
+  text: "Pero puedes volver jugando: lleva la K hasta la casa con W, A, S y D, o con las flechas.",
+  touch: "En el celular, usa los botones.",
+  win: "¡Llegaste! Te llevamos al inicio…",
+  home: "Volver al inicio",
+  gameLabel: "Juego: mueve la K hasta la casa para volver al inicio",
+  buttons: { up: "Arriba", left: "Izquierda", down: "Abajo", right: "Derecha" },
 };

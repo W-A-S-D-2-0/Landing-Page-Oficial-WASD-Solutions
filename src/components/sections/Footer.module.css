@@ -142,6 +142,21 @@
   }
 }
 
+/* Al teclear W, A, S y D en la página, las teclas del pie se encienden en orden */
+:global(html[data-wasd]) .keys kbd {
+  animation: keyLit 0.6s ease calc(var(--n) * 0.18s) both;
+}
+
+@keyframes keyLit {
+  40%,
+  100% {
+    transform: translateY(3px);
+    background: var(--logo-coral);
+    box-shadow: none;
+    color: #fff;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .keys kbd {
     animation: none;
