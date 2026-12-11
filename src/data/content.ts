@@ -61,7 +61,7 @@ export const about = {
    */
   photo: {
     src: "/equipo/equipo.webp",
-    alt: "Los tres integrantes de Kodena, sentados y con polos negros de la Hackathon Transforma+ MIPYME",
+    alt: "Los tres integrantes de Kodena sonriendo en una calle de Lima, con polos negros de Kodena",
   } as null | { src: string; alt: string },
   photoPending: "Foto de los tres juntos",
   /**
