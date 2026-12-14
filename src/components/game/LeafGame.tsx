@@ -77,7 +77,8 @@ export function LeafGame() {
       setStarted(true);
     };
     const onKey = (event: KeyboardEvent, down: boolean) => {
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      // Escribir en el chat no mueve la K.
+      if (event.ctrlKey || event.metaKey || event.altKey || event.target instanceof HTMLInputElement) return;
       const key = event.key.toLowerCase();
       if (key === "a" || key === "arrowleft") keys.left = down;
       else if (key === "d" || key === "arrowright") keys.right = down;

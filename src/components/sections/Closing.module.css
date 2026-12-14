@@ -365,15 +365,15 @@
   gap: 8px;
   padding: 9px 16px;
   border-radius: 99px;
-  background: var(--wa-bg);
-  color: var(--wa-fg);
+  background: var(--cta-bg);
+  color: var(--cta-fg);
   font-weight: 700;
-  font-size: 16px;
+  font-size: 19px;
   transition: background-color 200ms var(--ease-state);
 }
 
 .doneBubble a:hover {
-  background: var(--wa-bg-hover);
+  background: var(--cta-bg-hover);
 }
 
 .composer {

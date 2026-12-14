@@ -243,6 +243,40 @@ function ClockLine({ size = 24, className }: IconProps) {
   );
 }
 
+function Cup({ size = 24, className }: IconProps) {
+  return (
+    <svg {...base(size)} className={className}>
+      <path d="M5 10h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 11h1.5a2.5 2.5 0 0 1 0 5H17M9 3.5v3M13 3.5v3" />
+    </svg>
+  );
+}
+
+function Scissors({ size = 24, className }: IconProps) {
+  return (
+    <svg {...base(size)} className={className}>
+      <circle cx="6" cy="6" r="2.5" />
+      <circle cx="6" cy="18" r="2.5" />
+      <path d="M8.2 7.4 20 17M8.2 16.6 20 7" />
+    </svg>
+  );
+}
+
+function Bag({ size = 24, className }: IconProps) {
+  return (
+    <svg {...base(size)} className={className}>
+      <path d="M5 8h14l1 12H4zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5" />
+    </svg>
+  );
+}
+
+function Book({ size = 24, className }: IconProps) {
+  return (
+    <svg {...base(size)} className={className}>
+      <path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20" />
+    </svg>
+  );
+}
+
 const LINE_ICONS = {
   monitor: Monitor,
   clock: ClockLine,
@@ -254,6 +288,10 @@ const LINE_ICONS = {
   heart: Heart,
   zap: Zap,
   check: CheckCircle,
+  cup: Cup,
+  scissors: Scissors,
+  bag: Bag,
+  book: Book,
 } as const;
 
 /** Ícono de línea por nombre (los nombres viven en src/data/content.ts). */

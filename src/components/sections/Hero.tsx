@@ -2,8 +2,9 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import { hero } from "@/data/content";
 import { site } from "@/data/site";
-import { whatsappUrl } from "@/lib/whatsapp";
-import { ArrowRight, WhatsAppIcon } from "@/components/ui/Icons";
+import { chat } from "@/data/chat";
+import { chatLink } from "@/lib/chat";
+import { ArrowRight, ChatBubble } from "@/components/ui/Icons";
 import styles from "./Hero.module.css";
 
 type Shot = { src: string; domain: string; priority?: boolean };
@@ -70,16 +71,14 @@ export function Hero() {
         <p className={styles.subtitle}>{hero.subtitle}</p>
         <div className={styles.ctas}>
           <a
-            href={whatsappUrl({ type: "demo" })}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...chatLink({ say: hero.primaryCta }, { type: "demo" })}
             className="btn btn-primary"
             data-track="demo_cta_click"
             data-track-label="hero"
           >
-            <WhatsAppIcon size={22} />
+            <ChatBubble size={24} />
             {hero.primaryCta}
-            <span className="sr-only">(se abre WhatsApp)</span>
+            <span className="sr-only">{chat.opens}</span>
           </a>
           <a href="#proyectos" className={styles.projects}>
             {hero.projectsCta}

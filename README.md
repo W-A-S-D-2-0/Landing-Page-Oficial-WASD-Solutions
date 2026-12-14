@@ -27,7 +27,7 @@ En WebStorm: abre la carpeta, deja que instale las dependencias y usa la pestañ
 | `npm run start` | Sirve `/out` localmente para revisar el build final |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Revisión de TypeScript |
-| `npm run check` | Lint + TypeScript + build (correr antes de publicar) |
+| `npm run check` | Lint + TypeScript + prueba del chat + build (correr antes de publicar) |
 
 ---
 
@@ -39,11 +39,13 @@ Todo el contenido está en `src/data/`. **No hace falta tocar componentes.**
 | --- | --- |
 | `src/data/site.ts` | Marca, WhatsApp, email, redes, razón social, RUC, Libro de Reclamaciones, menú y SEO |
 | `src/data/content.ts` | Textos de cada sección: header, entrada, hero, sobre nosotros, servicios, proyectos, pasos y garantía, formulario de cierre, preguntas y footer. Regla: pocas palabras; que los ejemplos expliquen |
-| `src/data/faq.ts` | Preguntas frecuentes (también alimentan el JSON-LD `FAQPage`) |
+| `src/data/faq.ts` | Preguntas frecuentes (también alimentan el chat y el JSON-LD `FAQPage`) |
+| `src/data/chat.ts` | Textos del chat, respuestas que sabe dar y palabras que reconoce |
 | `src/data/testimonials.ts` | Testimonios (preparado y **oculto** hasta tener datos reales) |
 
 - **Precios:** la landing no muestra precios de Kodena; se conversan por WhatsApp. Los montos en el celular de ejemplo del hero (por ejemplo, "Capuchino · S/ 12") son contenido ilustrativo.
 - **WhatsApp:** todos los links salen de `src/lib/whatsapp.ts`, con un mensaje distinto para consulta general, demo (con el nombre, la descripción y el servicio que escribió el visitante en el hero), proyecto y formulario.
+- **Chat:** guiado, sin IA. Pregunta el rubro, la etapa, los servicios, qué quiere lograr, el nombre del proyecto, el nombre y el celular, y arma una propuesta. La lógica está en `src/lib/chat.ts` (`npm test` la prueba) y `src/lib/proposal.ts` dibuja la propuesta como imagen. `proposalUrl()` es el único punto de salida y hoy abre WhatsApp con el mensaje escrito; la imagen se pega o se comparte aparte, porque una web no puede adjuntarla. Nada se guarda todavía. Sin JavaScript, los botones del chat abren WhatsApp.
 - **Formulario:** `src/lib/lead.ts` valida y tiene la función aislada `submitLead()`. Hoy abre WhatsApp con el mensaje armado; para conectar un backend, reemplaza el cuerpo de `submitLead()`.
 - **Colores:** solo los tokens de `src/app/globals.css`. Cada token tiene su valor claro en `:root` y su valor oscuro en `:root[data-theme="dark"]`; un componente nuevo funciona en los dos temas si usa tokens.
 
@@ -79,14 +81,15 @@ Todo el contenido está en `src/data/`. **No hace falta tocar componentes.**
 | Sección | Archivo | Qué se mueve |
 | --- | --- | --- |
 | Entrada | `ui/Intro.tsx` | Pantalla petróleo de ≈2,9 s: la K de Kodena se arma, «odena» se escribe como en un teclado y entra el lema; al salir, la marca se desvanece y un círculo se abre desde el centro. Solo CSS, una vez por sesión, nunca con movimiento reducido |
-| Header | `sections/Header.tsx` | Fijo: logo, enlaces en una cápsula al centro, interruptor de tema (el tema nuevo se abre en círculo) y botón «Contáctanos» a WhatsApp. Al bajar gana un fondo con borde fino. En celular, menú desplegable |
-| Hero | `sections/Hero.tsx` | Titular «Webs, agentes con IA y apps a tu medida» centrado, botón coral a WhatsApp, enlace a los proyectos y, abajo, un abanico de trabajos reales sin huecos: Doomsday a la izquierda, Woodland al centro y Kapital a la derecha; los celulares son el de Woodland y el de Kapital. Las capturas están en `public/proyectos/` y los datos en `hero.showcase` de `src/data/content.ts`. Las piezas entran una vez, de abajo hacia arriba. El margen lateral (`--gutter` en `globals.css`) es el mismo en header, portada y secciones |
+| Header | `sections/Header.tsx` | Fijo: logo, enlaces en una cápsula al centro, interruptor de tema (el tema nuevo se abre en círculo) y botón «Contáctanos» que abre el chat. Al bajar gana un fondo con borde fino. En celular, menú desplegable |
+| Hero | `sections/Hero.tsx` | Titular «Webs, agentes con IA y apps a tu medida» centrado, botón coral que abre el chat, enlace a los proyectos y, abajo, un abanico de trabajos reales sin huecos: Doomsday a la izquierda, Woodland al centro y Kapital a la derecha; los celulares son el de Woodland y el de Kapital. Las capturas están en `public/proyectos/` y los datos en `hero.showcase` de `src/data/content.ts`. Las piezas entran una vez, de abajo hacia arriba. El margen lateral (`--gutter` en `globals.css`) es el mismo en header, portada y secciones |
 | Antes y después | `sections/BeforeAfter.tsx` | Ejemplo ilustrativo: WhatsApp lleno de mensajes sin responder frente a la web con un asistente que registra el turno |
-| Servicios | `sections/Services.tsx` | Cuatro tarjetas con ícono de línea coral, nombre claro y enlace a WhatsApp |
+| Servicios | `sections/Services.tsx` | Cuatro tarjetas con ícono de línea coral, nombre claro y enlace que abre el chat |
 | Quiénes somos | `sections/About.tsx` | Texto al costado de una sola foto del equipo; de ella cuelga una cuerda con nudos (como un quipu) con un hilo y una palabra bajo cada integrante, sin nombres ni roles. La foto es `public/equipo/equipo.webp`. La cuerda se tiende y los hilos bajan al llegar a la sección |
 | Mira cómo quedaría tu negocio | `sections/LiveDemo.tsx`, `HeroPreview.tsx` | El visitante escribe el nombre de su negocio, a qué se dedica y qué necesita (W web, A agente, S reservas y pedidos, D app) y el ejemplo se arma en vivo. Textos en `liveDemo` de `src/data/content.ts` |
 | Proyectos | `sections/Project.tsx` | Bloque petróleo con pestañas (Woodland Perú, Kapital, Aula 20 y Doomsday): capturas de sus webs publicadas (escritorio y celular), lo que contiene cada una y un enlace para verla. Los proyectos están en `projects` de `src/data/content.ts` y las capturas en `public/proyectos/` |
 | Así trabajamos | `sections/HowItWorks.tsx` | La línea de pasos se dibuja y los pasos entran uno a uno; garantía de 60 días en una franja |
+| Chat | `sections/Chat.tsx` | Botón flotante y ventana en todas las páginas (pantalla completa en el celular). Cualquier enlace con `chatLink()` la abre, con lo que ya se sabe respondido |
 | Preguntas, Formulario (cierre), Footer | `sections/*.tsx` | Títulos que suben desde una máscara y bloques que aparecen al entrar en pantalla |
 
 Con `prefers-reduced-motion` todo se ve en su estado final.
@@ -95,7 +98,7 @@ Con `prefers-reduced-motion` todo se ve en su estado final.
 
 ## Medición
 
-Con `NEXT_PUBLIC_GA_ID` y/o `NEXT_PUBLIC_META_PIXEL_ID` se cargan GA4 y Meta Pixel. Eventos: `whatsapp_click` (Contact), `demo_cta_click` y `lead_submit` (Lead). Para medir un botón nuevo, agrégale `data-track="evento"` y `data-track-label="etiqueta"`.
+Con `NEXT_PUBLIC_GA_ID` y/o `NEXT_PUBLIC_META_PIXEL_ID` se cargan GA4 y Meta Pixel. Eventos: `chat_open` (Contact), `whatsapp_click` (Contact), `demo_cta_click` y `lead_submit` (Lead). Para medir un botón nuevo, agrégale `data-track="evento"` y `data-track-label="etiqueta"`.
 
 ---
 
@@ -124,5 +127,5 @@ src/
 │   ├── JsonLd.tsx        # ProfessionalService + FAQPage
 │   └── LegalPage.tsx     # plantilla de páginas legales
 ├── data/                 # TODO el contenido editable
-└── lib/                  # whatsapp, analytics, lead (submitLead), domain
+└── lib/                  # chat, proposal, whatsapp, analytics, lead (submitLead), domain
 ```

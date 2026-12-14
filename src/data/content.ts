@@ -8,7 +8,7 @@
 export type KeyLetter = "W" | "A" | "S" | "D";
 
 /** Íconos de línea disponibles en src/components/ui/Icons.tsx. */
-export type IconName = "monitor" | "clock" | "whatsapp" | "shield" | "chat" | "calendar" | "phone" | "heart" | "zap" | "check";
+export type IconName = "monitor" | "clock" | "whatsapp" | "shield" | "chat" | "calendar" | "phone" | "heart" | "zap" | "check" | "cup" | "scissors" | "bag" | "book";
 
 /** Ícono de cada servicio. */
 export const serviceIcons: Record<KeyLetter, IconName> = { W: "monitor", A: "chat", S: "calendar", D: "phone" };
@@ -459,21 +459,24 @@ export const faqSection = {
     typing: "escribiendo…",
     greeting: "¡Hola! Toca una pregunta y te respondo al toque.",
     hint: "Elige una pregunta de la lista",
-    done: "¿Te quedó otra duda? Escríbenos y te respondemos por WhatsApp.",
-    doneCta: "Escribir por WhatsApp",
+    done: "¿Te quedó otra duda? Cuéntanos en el chat.",
+    doneCta: "Abrir el chat",
   },
   progress: { label: "Resueltas", of: "de" },
   listLabel: "Preguntas",
 };
 
 /** Globito del botón flotante de WhatsApp (aparece una sola vez por visita). */
-export const whatsappBubble = {
-  text: "¿Te ayudamos con tu proyecto?",
-  /** Texto que se despliega junto al logo al pasar el mouse. */
-  hover: "Escríbenos",
+export const chatBubble = {
+  /** Lo que dice según la sección que se está viendo (por id); `inicio` también vale para el resto. */
+  texts: {
+    inicio: "¿Qué tienes en mente? Cuéntame y lo armamos en un minuto.",
+    servicios: "¿No sabes cuál necesitas? Te ayudo a elegir.",
+    proyectos: "¿Te imaginas tu proyecto así? Empecemos.",
+    preguntas: "¿Te quedó otra duda? Pregúntame.",
+  } as Record<string, string>,
   close: "Cerrar mensaje",
-  label: "Escríbenos por WhatsApp",
-  delayMs: 12000,
+  delayMs: 6000,
 };
 
 export const footer = {
