@@ -8,6 +8,7 @@ export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "";
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
 
 export type AnalyticsEvent =
+  | "chat_open"
   | "whatsapp_click"
   | "demo_cta_click"
   | "lead_submit";
@@ -23,6 +24,7 @@ declare global {
 
 /** Equivalencias con eventos estándar de Meta. */
 const metaStandardEvents: Partial<Record<AnalyticsEvent, string>> = {
+  chat_open: "Contact",
   whatsapp_click: "Contact",
   lead_submit: "Lead",
 };

@@ -1,7 +1,8 @@
 import { site } from "@/data/site";
 
 /**
- * Único helper para armar links de WhatsApp (https://wa.me/NUMERO?text=...).
+ * Único helper para armar links de WhatsApp. Usa api.whatsapp.com porque wa.me
+ * rompe los emojis del mensaje.
  * Cada intención tiene su propio mensaje pre-escrito.
  */
 
@@ -50,5 +51,5 @@ export function whatsappMessage(intent: WhatsAppIntent): string {
 export function whatsappUrl(intent: WhatsAppIntent = { type: "general" }): string {
   const number = site.contact.whatsappNumber.replace(/\D/g, "");
   const text = encodeURIComponent(whatsappMessage(intent));
-  return `https://wa.me/${number}?text=${text}`;
+  return `https://api.whatsapp.com/send?phone=${number}&text=${text}`;
 }

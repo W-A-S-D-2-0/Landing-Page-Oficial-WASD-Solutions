@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { serviceDemos, services, type Service } from "@/data/content";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { chat } from "@/data/chat";
+import { chatLink } from "@/lib/chat";
 import { ArrowRight, Check } from "@/components/ui/Icons";
 import styles from "./Services.module.css";
 
@@ -119,18 +120,16 @@ export function Services() {
                 ))}
               </ul>
               <a
-                href={whatsappUrl({ type: "service", service: item.name })}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...chatLink({ say: chat.say.service(item.name), answers: { services: [item.name] } }, { type: "service", service: item.name })}
                 className={styles.ask}
-                data-track="whatsapp_click"
+                data-track="chat_open"
                 data-track-label={`servicio-${item.key}`}
               >
                 {services.cta}
                 <span className={styles.askIcon}>
                   <ArrowRight size={16} />
                 </span>
-                <span className="sr-only">sobre {item.name} (se abre WhatsApp)</span>
+                <span className="sr-only">sobre {item.name} {chat.opens}</span>
               </a>
             </li>
           ))}

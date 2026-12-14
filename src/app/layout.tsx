@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter";
 import { site } from "@/data/site";
 import { Analytics } from "@/components/Analytics";
+import { Chat } from "@/components/sections/Chat";
 import { Intro } from "@/components/ui/Intro";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { EasterEggs } from "@/components/ui/EasterEggs";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Saltar al contenido
         </a>
         {children}
+        <Chat />
         <RevealObserver />
         <EasterEggs />
         <TrackClicks />

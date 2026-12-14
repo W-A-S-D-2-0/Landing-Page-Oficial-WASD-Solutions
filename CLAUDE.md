@@ -14,6 +14,6 @@ Reglas clave:
 - Animaciones que muestran el producto (chat, reporte, la K que se arma), con entradas de 0.6–1.2 s y `ease-out`. Nada en bucle infinito. Siempre respetar `prefers-reduced-motion` y que todo se vea si falla el JavaScript.
 - Fotos y video: solo reales del equipo y de negocios con permiso. Nunca personas o lugares generados con IA ni fotos de stock.
 - No inventar clientes, testimonios, reseñas, logos ni cifras de resultados. Proyectos reales (hoy, Woodland Perú) solo con datos verificables y con permiso del cliente; las cifras del cliente no se publican sin su validación.
-- WhatsApp siempre a un toque en el celular (botón flotante). Links solo con `whatsappUrl()`.
-- Antes de entregar: `npm run check` (lint + TypeScript + build).
+- El chat es el contacto principal: siempre a un toque en el celular (botón flotante) y con WhatsApp dentro. Para abrirlo desde un botón, `chatLink()` (`src/lib/chat.ts`). Links de WhatsApp solo con `whatsappUrl()`.
+- Antes de entregar: `npm run check` (lint + TypeScript + prueba del chat + build).
 - Ramas: solo `main` (producción). Las ramas de trabajo (`feature/`, `content/`, `fix/`, `style/`, `chore/`) salen de `main` y vuelven a `main` por pull request, con el CI en verde. No hay rama `develop`. Detalle en `CONTRIBUTING.md`.

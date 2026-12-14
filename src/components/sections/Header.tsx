@@ -6,7 +6,8 @@ import type { CSSProperties, MouseEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { header } from "@/data/content";
 import { site } from "@/data/site";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { chat } from "@/data/chat";
+import { chatLink } from "@/lib/chat";
 import { ArrowRight, Close, Menu } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -138,16 +139,14 @@ export function Header() {
         <div className={styles.right}>
           <ThemeToggle labels={header.theme} />
           <a
-            href={whatsappUrl({ type: "general" })}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...chatLink()}
             className={`btn btn-primary btn-sm ${styles.cta}`}
-            data-track="whatsapp_click"
+            data-track="chat_open"
             data-track-label="header"
           >
             {header.cta}
             <ArrowRight size={16} />
-            <span className="sr-only">(se abre WhatsApp)</span>
+            <span className="sr-only">{chat.opens}</span>
           </a>
           <button
             type="button"
@@ -174,11 +173,10 @@ export function Header() {
             ))}
           </ul>
           <a
-            href={whatsappUrl({ type: "general" })}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...chatLink()}
+            onClick={() => setOpen(false)}
             className="btn btn-primary"
-            data-track="whatsapp_click"
+            data-track="chat_open"
             data-track-label="menu-movil"
           >
             {header.cta}

@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { faq } from "@/data/faq";
 import { faqSection } from "@/data/content";
-import { whatsappUrl } from "@/lib/whatsapp";
-import { Check, WhatsAppIcon } from "@/components/ui/Icons";
+import { chatLink } from "@/lib/chat";
+import { ChatBubble, Check } from "@/components/ui/Icons";
 import { LogoMark } from "@/components/ui/Logo";
 import styles from "./Closing.module.css";
 
@@ -87,7 +87,7 @@ export function Faq() {
           </h2>
           <p className={styles.more} data-reveal="">
             {faqSection.more}{" "}
-            <a href={whatsappUrl({ type: "general" })} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="faq">
+            <a {...chatLink()} data-track="chat_open" data-track-label="faq">
               {faqSection.moreCta}
             </a>
           </p>
@@ -173,8 +173,8 @@ export function Faq() {
             {allDone && (
               <div className={`${styles.bubble} ${styles.them} ${styles.doneBubble}`}>
                 <p>{chat.done}</p>
-                <a href={whatsappUrl({ type: "general" })} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-label="faq-chat">
-                  <WhatsAppIcon size={18} />
+                <a {...chatLink()} data-track="chat_open" data-track-label="faq-chat">
+                  <ChatBubble size={20} />
                   {chat.doneCta}
                 </a>
               </div>

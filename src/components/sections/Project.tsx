@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import { projects, projectsSection, serviceIcons } from "@/data/content";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { chat } from "@/data/chat";
+import { chatLink } from "@/lib/chat";
 import { ArrowRight, ArrowUpRight, LineIcon } from "@/components/ui/Icons";
 import styles from "./Project.module.css";
 
@@ -58,16 +59,14 @@ export function Project() {
 
             <div className={styles.actions}>
               <a
-                href={whatsappUrl({ type: "project", projectName: project.name })}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...chatLink({ say: chat.say.project(project.name), answers: { reference: project.name } }, { type: "project", projectName: project.name })}
                 className="btn btn-primary"
-                data-track="whatsapp_click"
+                data-track="chat_open"
                 data-track-label={`proyecto-${project.id}`}
               >
                 {projectsSection.cta}
                 <ArrowRight size={17} />
-                <span className="sr-only">(se abre WhatsApp)</span>
+                <span className="sr-only">{chat.opens}</span>
               </a>
               <a href={project.url} target="_blank" rel="noopener noreferrer" className={`btn ${styles.visit}`}>
                 {projectsSection.urlLabel}

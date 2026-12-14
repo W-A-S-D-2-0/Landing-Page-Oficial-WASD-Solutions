@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { liveDemo, serviceIcons, type KeyLetter } from "@/data/content";
+import { liveDemo, serviceIcons, services, type KeyLetter } from "@/data/content";
 import { toDomain } from "@/lib/domain";
-import { whatsappUrl } from "@/lib/whatsapp";
-import { Check, LineIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { chat } from "@/data/chat";
+import { chatLink } from "@/lib/chat";
+import { ChatBubble, Check, LineIcon } from "@/components/ui/Icons";
 import { HeroPreview } from "./HeroPreview";
 import styles from "./LiveDemo.module.css";
 
@@ -195,17 +196,25 @@ export function LiveDemo() {
 
           <div className={styles.ctas} data-reveal="">
             <a
-              href={whatsappUrl({ type: "demoFor", business: userName, description: userDesc, service: serviceData.name })}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...chatLink(
+                {
+                  say: liveDemo.primaryCta,
+                  answers: {
+                    business: userName.trim() || undefined,
+                    detail: userDesc.trim() || undefined,
+                    services: services.items.filter((item) => item.key === serviceData.key).map((item) => item.name),
+                  },
+                },
+                { type: "demoFor", business: userName, description: userDesc, service: serviceData.name },
+              )}
               className="btn btn-primary"
               data-track="demo_cta_click"
               data-track-label="demo-en-vivo"
             >
-              <WhatsAppIcon size={22} />
+              <ChatBubble size={24} />
               {liveDemo.primaryCta}
               
-              <span className="sr-only">(se abre WhatsApp)</span>
+              <span className="sr-only">{chat.opens}</span>
             </a>
           </div>
         </div>

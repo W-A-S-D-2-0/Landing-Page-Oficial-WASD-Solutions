@@ -10,7 +10,6 @@ import { LeadForm } from "@/components/sections/LeadForm";
 import { LiveDemo } from "@/components/sections/LiveDemo";
 import { Project } from "@/components/sections/Project";
 import { Services } from "@/components/sections/Services";
-import { WhatsAppFloat } from "@/components/sections/WhatsAppFloat";
 
 export default function Home() {
   return (
@@ -28,7 +27,6 @@ export default function Home() {
         <LeadForm />
       </main>
       <Footer />
-      <WhatsAppFloat />
       <JsonLd />
     </>
   );

@@ -7,6 +7,8 @@ import styles from "./EasterEggs.module.css";
 
 /** La secuencia secreta: W, A, S y D, en ese orden. */
 const SEQUENCE = ["w", "a", "s", "d"];
+/** Evento de la ventana que lanza la lluvia de hojas (el chat lo usa al terminar una propuesta). */
+export const LEAVES_EVENT = "kodena:hojas";
 /** Cuánto dura la lluvia de hojas, en ms. */
 const RAIN_MS = 2600;
 /** Cuántas hojas caen. */
@@ -38,15 +40,9 @@ export function EasterEggs() {
   }, []);
 
   useEffect(() => {
-    if (pathname !== "/") return;
     let progress = 0;
     let timer = 0;
-    const onKey = (event: KeyboardEvent) => {
-      if (isTyping(event.target) || event.ctrlKey || event.metaKey || event.altKey) return;
-      const key = event.key.toLowerCase();
-      progress = key === SEQUENCE[progress] ? progress + 1 : key === SEQUENCE[0] ? 1 : 0;
-      if (progress < SEQUENCE.length) return;
-      progress = 0;
+    const rain = () => {
       const root = document.documentElement;
       root.setAttribute("data-wasd", "");
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -67,9 +63,19 @@ export function EasterEggs() {
         setLeaves([]);
       }, RAIN_MS + 700);
     };
+    const onKey = (event: KeyboardEvent) => {
+      if (pathname !== "/" || isTyping(event.target) || event.ctrlKey || event.metaKey || event.altKey) return;
+      const key = event.key.toLowerCase();
+      progress = key === SEQUENCE[progress] ? progress + 1 : key === SEQUENCE[0] ? 1 : 0;
+      if (progress < SEQUENCE.length) return;
+      progress = 0;
+      rain();
+    };
     window.addEventListener("keydown", onKey);
+    window.addEventListener(LEAVES_EVENT, rain);
     return () => {
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener(LEAVES_EVENT, rain);
       window.clearTimeout(timer);
     };
   }, [pathname]);
