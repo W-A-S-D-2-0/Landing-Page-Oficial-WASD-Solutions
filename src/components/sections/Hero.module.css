@@ -2,7 +2,7 @@
   position: relative;
   display: grid;
   grid-template-rows: auto 1fr;
-  min-height: max(600px, 100svh);
+  min-height: max(760px, 100svh);
   margin-top: calc(var(--header-h) * -1);
   overflow: hidden;
 }
@@ -169,8 +169,7 @@
   position: relative;
   /* Mide su propia altura: las ventanas se ajustan a ella y nunca suben sobre los botones */
   container-type: size;
-  /* En ventanas bajas el abanico se achica en lugar de quedar bajo el borde */
-  min-height: clamp(190px, 32svh, 300px);
+  min-height: 300px;
   background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--logo-peach) 22%, var(--bg)));
 }
 
