@@ -24,7 +24,7 @@ export const faq: FaqItem[] = [
   },
   {
     question: "¿Emiten factura y trabajan fuera de Lima?",
-    answer: "Sí. Te damos boleta o factura electrónica y trabajamos con negocios y empresas de todo el Perú.",
+    answer: "Sí. Te damos boleta o factura electrónica y trabajamos con proyectos de todo el Perú.",
     match: /factura|boleta|provincia|fuera de lima/,
   },
 ];

@@ -2,7 +2,9 @@
 .band {
   position: relative;
   overflow: hidden;
-  background: var(--deep);
+  background:
+    radial-gradient(50rem 30rem at 85% 20%, var(--deep-glow), transparent 70%),
+    linear-gradient(160deg, var(--deep), var(--deep-2));
   color: var(--deep-text);
   --text-muted: var(--deep-muted);
   --cta-bg: var(--deep-cta);
