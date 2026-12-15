@@ -1,10 +1,9 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
-import { guarantee, howItWorks } from "@/data/content";
-import { ArrowRight, LineIcon } from "@/components/ui/Icons";
+import { howItWorks } from "@/data/content";
+import { LineIcon } from "@/components/ui/Icons";
 import styles from "./HowItWorks.module.css";
 
-/** Cuatro pasos en una línea que se dibuja al entrar, y la garantía. */
+/** Cuatro pasos en una línea que se dibuja al entrar. */
 export function HowItWorks() {
   return (
     <section id="como-funciona" className="section" aria-labelledby="como-funciona-title">
@@ -34,20 +33,6 @@ export function HowItWorks() {
             </li>
           ))}
         </ol>
-
-        <div className={styles.guarantee} data-reveal="">
-          <span className={styles.days} aria-hidden="true">
-            <LineIcon name="shield" size={40} />
-          </span>
-          <p>
-            <b>{guarantee.title}</b>
-            {guarantee.text}
-          </p>
-          <Link href={guarantee.href} className={styles.link}>
-            {guarantee.linkLabel}
-            <ArrowRight size={15} />
-          </Link>
-        </div>
       </div>
     </section>
   );

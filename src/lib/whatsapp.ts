@@ -16,10 +16,10 @@ export type WhatsAppIntent =
 
 const messages = {
   general: "Hola Kodena, quiero información sobre una web para mi proyecto.",
-  demo: "Hola Kodena, quiero mi demo gratis. Les cuento de mi proyecto:",
+  demo: "Hola Kodena, quiero pedir mi demo. Les cuento de mi proyecto:",
   demoFor: (business: string, description: string, service: string) =>
     [
-      "Hola Kodena, quiero mi demo gratis.",
+      "Hola Kodena, quiero pedir mi demo.",
       business && `Mi proyecto: ${business}.`,
       description && `A qué se dedica: ${description}.`,
       `Me interesa ${service}.`,

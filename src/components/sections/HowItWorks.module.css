@@ -80,51 +80,6 @@
   color: var(--text-muted);
 }
 
-/* Garantía en una sola franja */
-.guarantee {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  margin-top: 64px;
-  padding: 20px 24px;
-  border-radius: var(--radius-lg);
-  background: var(--peach-soft);
-}
-
-.days {
-  display: grid;
-  flex: none;
-  color: var(--accent-strong);
-}
-
-.guarantee p {
-  flex: 1;
-  font-size: 17px;
-  color: var(--text-muted);
-}
-
-.guarantee b {
-  display: block;
-  font-size: 17.5px;
-  color: var(--text);
-}
-
-.link {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  min-height: 44px;
-  gap: 6px;
-  font-size: 16.5px;
-  font-weight: 600;
-  color: var(--accent-ink);
-}
-
-.link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 @media (max-width: 760px) {
   .steps {
     grid-template-columns: 1fr 1fr;
@@ -140,14 +95,6 @@
     font-size: 18px;
   }
 
-  .guarantee {
-    flex-wrap: wrap;
-    margin-top: 48px;
-  }
-
-  .guarantee p {
-    flex-basis: calc(100% - 80px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,4 +1,4 @@
-import { guarantee, services, type IconName } from "@/data/content";
+import { services, type IconName } from "@/data/content";
 
 /**
  * Textos del chat de Kodena. Es un chat guiado, sin IA: pregunta, entiende
@@ -173,9 +173,8 @@ export const topics: { match: RegExp; answer: string }[] = [
   },
   {
     match: /demora|tarda|cuanto tiempo|plazo|48 horas|cuando (esta|queda|sale)/,
-    answer: "Tu web queda lista en 48 horas. Lo demás depende de tu proyecto.",
+    answer: "Depende de lo que necesites. Cuéntanos tu proyecto y te damos un plazo claro.",
   },
-  { match: /garantia/, answer: `${guarantee.title}: ${guarantee.text.charAt(0).toLowerCase()}${guarantee.text.slice(1)}` },
   {
     match: /que (hacen|ofrecen|servicios)|cuales son (los|sus) servicios/,
     answer: `Hacemos: ${services.items.map((item) => item.name.toLowerCase()).join(", ")}.`,

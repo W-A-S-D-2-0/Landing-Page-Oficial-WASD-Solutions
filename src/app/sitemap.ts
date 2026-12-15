@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1 },
     { path: "/privacidad/", priority: 0.3 },
     { path: "/terminos/", priority: 0.3 },
-    { path: "/garantia/", priority: 0.3 },
   ];
   return pages.map(({ path, priority }) => ({
     url: new URL(path, site.url).toString(),
