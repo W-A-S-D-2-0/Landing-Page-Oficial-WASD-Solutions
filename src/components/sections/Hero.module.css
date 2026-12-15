@@ -25,10 +25,10 @@
 .title {
   max-width: 17ch;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(38px, min(6.4vw, 11svh), 108px);
-  line-height: 1.03;
-  letter-spacing: -0.04em;
+  line-height: 1;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 

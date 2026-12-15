@@ -34,7 +34,7 @@ export const header = {
  */
 export const hero = {
   /** El título se arma así: before + highlight (en coral). */
-  title: { before: "Webs, agentes con IA y apps", highlight: "a tu medida" },
+  title: { before: "Webs, asistentes y apps para tu", highlight: "negocio o empresa" },
   subtitle: "Lista en 48 horas. La ves antes de pagar.",
   primaryCta: "Solicita tu demo gratis",
   projectsCta: "Mira lo que hicimos",
@@ -171,6 +171,7 @@ export const liveDemo = {
     { name: "Taller Rápido", description: "Mecánica y mantenimiento de autos en San Miguel", service: "A" },
     { name: "Estudio Vida", description: "Clases de pilates y yoga para todas las edades", service: "S" },
     { name: "Ferretería Central", description: "Materiales de construcción con envío a obra", service: "D" },
+    { name: "Ruta Sur", description: "Transporte de personal para empresas en Lima", service: "W" },
   ] as Array<{ name: string; description: string; service: KeyLetter }>,
 
   /** Textos de las vistas previas (genéricos: sirven para cualquier rubro). */
@@ -192,7 +193,7 @@ export const liveDemo = {
       knowledge: ["Servicios", "Precios", "Horarios", "Preguntas frecuentes"],
       customer1: "Hola, ¿me ayudas a elegir?",
       /** La respuesta se arma con el nombre del negocio. */
-      agent1Before: "¡Claro! Soy el agente experto de",
+      agent1Before: "Claro. Soy el agente de",
       agent1After: "Conozco nuestros servicios, precios y horarios. ¿Qué necesitas?",
       customer2: "¿Me pueden atender mañana?",
       actionTitle: "Solicitud registrada para mañana",
@@ -242,39 +243,39 @@ export type Service = {
 /** Textos de las miniaturas animadas de cada servicio (ilustrativas). */
 export const serviceDemos = {
   web: { url: "tumarca.pe", title: "Tu marca", products: ["Torta", "Café", "Caja"] },
-  agent: { ask: "¿Hacen tortas para el sábado?", reply: "¡Sí! ¿Para cuántas personas?" },
+  agent: { ask: "¿Hacen tortas para el sábado?", reply: "Sí. ¿Para cuántas personas?" },
   booking: { day: "Sábado", slot: "Mesa para 4 · 8:00 p. m.", weekdays: ["L", "M", "M", "J", "V", "S", "D"] },
   app: { title: "Pedido registrado", text: "Torta de chocolate, 15 personas", button: "Aceptar" },
 };
 
 export const services: { title: string; titleHighlight: string; aside: string; cta: string; items: Service[] } = {
-  title: "Lo que hacemos por",
-  titleHighlight: "tu proyecto",
+  title: "Lo que armamos para",
+  titleHighlight: "tu negocio o empresa",
   aside: "",
   cta: "Preguntar",
   items: [
     {
       key: "W",
       name: "Páginas web profesionales",
-      description: "Que te encuentren y te escriban.",
+      description: "Para negocios y empresas: que te encuentren, te escriban y te pidan cotización.",
       tags: ["Lista en 48 horas"],
     },
     {
       key: "A",
       name: "Agentes especializados",
-      description: "Responde por ti, de día y de noche.",
+      description: "Responde dudas y cotizaciones a cualquier hora.",
       tags: ["Web y WhatsApp"],
     },
     {
       key: "S",
       name: "Reservas y pedidos",
-      description: "Agenda, pedidos y pagos en orden.",
+      description: "Agenda, pedidos y pagos en un solo lugar.",
       tags: ["Yape y Plin"],
     },
     {
       key: "D",
       name: "App a tu medida",
-      description: "Para cuando necesites más.",
+      description: "Accesos para clientes, paneles internos y apps.",
       tags: ["Web o móvil"],
     },
   ],
@@ -399,7 +400,7 @@ export const howItWorks = {
   title: "Cómo trabajamos",
   aside: "",
   steps: [
-    { icon: "whatsapp" as IconName, title: "Nos escribes", text: "Por WhatsApp, en dos minutos." },
+    { icon: "whatsapp" as IconName, title: "Nos cuentas tu proyecto", text: "En el chat, en un minuto." },
     { icon: "monitor" as IconName, title: "Ves tu demo gratis", text: "En tu celular." },
     { icon: "clock" as IconName, title: "Lista en 48 horas", text: "Con tus cambios." },
     { icon: "check" as IconName, title: "Ves resultados", text: "Cada semana, cuántos te escribieron." },
@@ -457,7 +458,7 @@ export const faqSection = {
     name: "Kodena",
     status: "en línea",
     typing: "escribiendo…",
-    greeting: "¡Hola! Toca una pregunta y te respondo al toque.",
+    greeting: "Toca una pregunta y te respondemos.",
     hint: "Elige una pregunta de la lista",
     done: "¿Te quedó otra duda? Cuéntanos en el chat.",
     doneCta: "Abrir el chat",
@@ -470,10 +471,10 @@ export const faqSection = {
 export const chatBubble = {
   /** Lo que dice según la sección que se está viendo (por id); `inicio` también vale para el resto. */
   texts: {
-    inicio: "¿Qué tienes en mente? Cuéntame y lo armamos en un minuto.",
-    servicios: "¿No sabes cuál necesitas? Te ayudo a elegir.",
-    proyectos: "¿Te imaginas tu proyecto así? Empecemos.",
-    preguntas: "¿Te quedó otra duda? Pregúntame.",
+    inicio: "¿Qué necesitas? Cuéntanos y armamos tu propuesta en un minuto.",
+    servicios: "¿No sabes cuál necesitas? Te orientamos.",
+    proyectos: "¿Quieres algo así para tu negocio o empresa?",
+    preguntas: "¿Te quedó otra duda? Pregúntanos.",
   } as Record<string, string>,
   close: "Cerrar mensaje",
   delayMs: 6000,
