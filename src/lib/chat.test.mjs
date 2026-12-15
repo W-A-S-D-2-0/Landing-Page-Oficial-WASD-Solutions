@@ -35,9 +35,9 @@ test("una conversación completa llega al resumen", () => {
   assert.equal(phone, "987 654 321");
   const message = decodeURIComponent(proposalUrl(done));
   assert.match(message, /api\.whatsapp\.com/); // wa.me rompe los emojis
-  assert.match(message, /Soy \*Ana Pérez\*[^]*🚀 \*Barbería Lima\*[^]*👉 Reservas y pedidos[^]*987 654 321/u);
+  assert.match(message, /Soy \*Ana Pérez\*[^]*\*Barbería Lima\*[^]*- Reservas y pedidos[^]*987 654 321/u);
   const short = decodeURIComponent(proposalUrl(done, true));
-  assert.match(short, /Soy \*Ana Pérez\* y te envío la propuesta de \*Barbería Lima\*[^]*✨ Páginas web profesionales, Reservas y pedidos/u);
+  assert.match(short, /Soy \*Ana Pérez\* y te envío la propuesta de \*Barbería Lima\*[^]*Me gustaría tener: Páginas web profesionales, Reservas y pedidos/u);
   assert.doesNotMatch(short, /Una barbería en Surco/);
   assert.equal(proposal({ ...done, business: chat.noName }).title, chat.proposal.untitled);
 });
@@ -90,6 +90,7 @@ test("cada rubro recibe su respuesta y el botón no adelanta otros datos", () =>
     assert.equal(turn.say[0], hook);
   }
   assert.equal(reply({}, "Taxi").answers.kind, "Taxi");
+  assert.equal(reply({}, "Somos una empresa de transporte").answers.kind, "Empresa");
 });
 
 test("un botón de la página deja respondido lo que ya se sabe", () => {

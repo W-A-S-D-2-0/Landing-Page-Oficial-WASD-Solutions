@@ -277,6 +277,14 @@ function Book({ size = 24, className }: IconProps) {
   );
 }
 
+function Building({ size = 24, className }: IconProps) {
+  return (
+    <svg {...base(size)} className={className}>
+      <path d="M4 20V5.5L13 3v17M13 8.5l7 2V20M2.5 20h19M7.5 8.5h2M7.5 12h2M7.5 15.5h2" />
+    </svg>
+  );
+}
+
 const LINE_ICONS = {
   monitor: Monitor,
   clock: ClockLine,
@@ -292,6 +300,7 @@ const LINE_ICONS = {
   scissors: Scissors,
   bag: Bag,
   book: Book,
+  building: Building,
 } as const;
 
 /** Ícono de línea por nombre (los nombres viven en src/data/content.ts). */

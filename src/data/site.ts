@@ -60,6 +60,7 @@ export const site = {
       "web para barberías",
       "web para consultorio dental",
       "agente con IA para negocios",
+      "web corporativa para empresas",
       "chatbot WhatsApp IA",
       "sistema de reservas",
       "PYMEs Perú",

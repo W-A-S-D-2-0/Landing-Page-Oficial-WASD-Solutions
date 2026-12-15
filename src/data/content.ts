@@ -8,7 +8,7 @@
 export type KeyLetter = "W" | "A" | "S" | "D";
 
 /** Íconos de línea disponibles en src/components/ui/Icons.tsx. */
-export type IconName = "monitor" | "clock" | "whatsapp" | "shield" | "chat" | "calendar" | "phone" | "heart" | "zap" | "check" | "cup" | "scissors" | "bag" | "book";
+export type IconName = "monitor" | "clock" | "whatsapp" | "shield" | "chat" | "calendar" | "phone" | "heart" | "zap" | "check" | "cup" | "scissors" | "bag" | "book" | "building";
 
 /** Ícono de cada servicio. */
 export const serviceIcons: Record<KeyLetter, IconName> = { W: "monitor", A: "chat", S: "calendar", D: "phone" };
@@ -421,7 +421,7 @@ export const leadForm = {
   orWhatsapp: "¿Prefieres escribirnos directo?",
   whatsappCta: "Abrir WhatsApp",
   submit: "Quiero mi demo",
-  businessTypes: ["Cafetería", "Restaurante", "Peluquería o barbería", "Consultorio", "Tienda", "Otro tipo de proyecto"],
+  businessTypes: ["Cafetería", "Restaurante", "Peluquería o barbería", "Consultorio", "Tienda", "Empresa", "Otro tipo de proyecto"],
   labels: {
     name: "Tu nombre",
     business: "Nombre de tu proyecto o marca",
