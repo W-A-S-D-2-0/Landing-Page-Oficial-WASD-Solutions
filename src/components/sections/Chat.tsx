@@ -5,7 +5,7 @@ import Image from "next/image";
 import { chat, goals, kinds } from "@/data/chat";
 import { chatBubble, serviceIcons, services, type IconName } from "@/data/content";
 import { faq } from "@/data/faq";
-import { applyPreset, ask, chatLink, nextStep, progress, proposal, proposalUrl, reply, type Answers, type Preset, type Step, type Turn } from "@/lib/chat";
+import { applyPreset, ask, chatLink, nextStep, progress, proposal, proposalUrl, reply, saveChat, type Answers, type Preset, type Step, type Turn } from "@/lib/chat";
 import { proposalImage, PROPOSAL_WIDTH } from "@/lib/proposal";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { ArrowRight, ChatBubble, Check, Close, LineIcon, WhatsAppIcon } from "@/components/ui/Icons";
@@ -59,6 +59,8 @@ export function Chat() {
   const log = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const timer = useRef(0);
+  /** Id de esta conversación en el panel; cambia al empezar de nuevo. */
+  const conversation = useRef("");
 
   const step = nextStep(answers);
   const ready = step === "done" && !typing;
@@ -66,6 +68,13 @@ export function Chat() {
   const { title, subtitle, sections, name, phone } = proposal(answers);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  // Cuando el chat termina de responder, la conversación completa va al panel de Kodena.
+  useEffect(() => {
+    if (typing) return;
+    conversation.current ||= crypto.randomUUID();
+    saveChat(conversation.current, messages, answers);
+  }, [typing, messages, answers]);
 
   useEffect(() => {
     try {
@@ -145,6 +154,7 @@ export function Chat() {
     setMessages(START);
     setAnswers({});
     setSent("");
+    conversation.current = "";
   };
 
   // Cualquier enlace de la página con data-chat abre el chat en vez de WhatsApp.

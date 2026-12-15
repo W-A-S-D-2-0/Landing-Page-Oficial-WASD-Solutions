@@ -21,6 +21,7 @@ export default function PrivacidadPage() {
       <p>Debe incluir como mínimo:</p>
       <ul>
         <li>Qué datos recopilamos (nombre, proyecto, rubro, WhatsApp, link opcional).</li>
+        <li>Que guardamos lo que se escribe en el chat de la web para responderte, aunque no envíes el WhatsApp.</li>
         <li>Para qué los usamos (contactarte sobre tu diagnóstico y demo).</li>
         <li>Banco de datos personales y su inscripción ante la ANPD.</li>
         <li>Cómo ejercer tus derechos ARCO y a quién escribir: {site.contact.email}.</li>
