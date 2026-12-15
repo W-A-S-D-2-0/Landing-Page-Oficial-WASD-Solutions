@@ -139,7 +139,7 @@ Competidores directos con nombre: **[POR CONFIRMAR]**.
 - **Frases:** cortas, concretas, sin tecnicismos.
 - **Al hablar:** primero el beneficio, después el cómo.
 
-**Palabras que sí usamos:** tu negocio, clientes, WhatsApp, gratis, en 48 horas, te mostramos, te contamos, sin compromiso, garantía.
+**Palabras que sí usamos:** tu negocio, clientes, WhatsApp, gratis, te mostramos, te contamos, sin compromiso, garantía.
 
 **Palabras que evitamos:**
 - Jerga técnica: "landing", "SEO", "stack", "CRM", "omnicanal".

@@ -38,7 +38,7 @@ Todo el contenido está en `src/data/`. **No hace falta tocar componentes.**
 | Archivo | Qué contiene |
 | --- | --- |
 | `src/data/site.ts` | Marca, WhatsApp, email, redes, razón social, RUC, Libro de Reclamaciones, menú y SEO |
-| `src/data/content.ts` | Textos de cada sección: header, entrada, hero, sobre nosotros, servicios, proyectos, pasos y garantía, formulario de cierre, preguntas y footer. Regla: pocas palabras; que los ejemplos expliquen |
+| `src/data/content.ts` | Textos de cada sección: header, entrada, hero, sobre nosotros, servicios, proyectos, pasos, formulario de cierre, preguntas y footer. Regla: pocas palabras; que los ejemplos expliquen |
 | `src/data/faq.ts` | Preguntas frecuentes (también alimentan el chat y el JSON-LD `FAQPage`) |
 | `src/data/chat.ts` | Textos del chat, respuestas que sabe dar y palabras que reconoce |
 | `src/data/testimonials.ts` | Testimonios (preparado y **oculto** hasta tener datos reales) |
@@ -68,7 +68,7 @@ Todo el contenido está en `src/data/`. **No hace falta tocar componentes.**
 | GA4 y Meta Pixel | `.env.local` → `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_META_PIXEL_ID` |
 | Imagen para redes (`public/og-image.png`) | Es la del prototipo, con la paleta anterior: hay que rehacerla en blanco y negro |
 
-**Qué no se inventó:** no hay clientes, testimonios, reseñas, logos ni cifras de resultados. Las cifras visibles (48 h, 60 días, 4 servicios) son condiciones de la oferta. El único cliente que se muestra es Woodland Perú, con datos del proyecto que hicimos y capturas de su web publicada (`public/proyectos/`), sin cifras de ventas. El celular del hero y el reporte semanal dicen "Ejemplo ilustrativo".
+**Qué no se inventó:** no hay clientes, testimonios, reseñas, logos ni cifras de resultados. Sin plazos ni garantías publicadas hasta tener un caso real y condiciones escritas (la página `/garantia/` está sin enlazar y sin indexar). El único cliente que se muestra es Woodland Perú, con datos del proyecto que hicimos y capturas de su web publicada (`public/proyectos/`), sin cifras de ventas. El celular del hero y el reporte semanal dicen "Ejemplo ilustrativo".
 
 **Datos pendientes:** mientras sigan como [PLACEHOLDER] en `src/data/site.ts`, el pie de página oculta el correo, el número, el RUC, la razón social y el Libro de Reclamaciones (no muestra corchetes). Al poner los datos reales aparecen solos. El Libro de Reclamaciones es obligatorio por ley en Perú: hay que tenerlo antes de publicar.
 
@@ -88,7 +88,7 @@ Todo el contenido está en `src/data/`. **No hace falta tocar componentes.**
 | Quiénes somos | `sections/About.tsx` | Texto al costado de una sola foto del equipo; de ella cuelga una cuerda con nudos (como un quipu) con un hilo y una palabra bajo cada integrante, sin nombres ni roles. La foto es `public/equipo/equipo.webp`. La cuerda se tiende y los hilos bajan al llegar a la sección |
 | Mira cómo quedaría tu negocio | `sections/LiveDemo.tsx`, `HeroPreview.tsx` | El visitante escribe el nombre de su negocio, a qué se dedica y qué necesita (W web, A agente, S reservas y pedidos, D app) y el ejemplo se arma en vivo. Textos en `liveDemo` de `src/data/content.ts` |
 | Proyectos | `sections/Project.tsx` | Bloque petróleo con pestañas (Woodland Perú, Kapital, Aula 20 y Doomsday): capturas de sus webs publicadas (escritorio y celular), lo que contiene cada una y un enlace para verla. Los proyectos están en `projects` de `src/data/content.ts` y las capturas en `public/proyectos/` |
-| Así trabajamos | `sections/HowItWorks.tsx` | La línea de pasos se dibuja y los pasos entran uno a uno; garantía de 60 días en una franja |
+| Así trabajamos | `sections/HowItWorks.tsx` | La línea de pasos se dibuja y los pasos entran uno a uno |
 | Chat | `sections/Chat.tsx` | Botón flotante y ventana en todas las páginas (pantalla completa en el celular). Cualquier enlace con `chatLink()` la abre, con lo que ya se sabe respondido |
 | Preguntas, Formulario (cierre), Footer | `sections/*.tsx` | Títulos que suben desde una máscara y bloques que aparecen al entrar en pantalla |
 

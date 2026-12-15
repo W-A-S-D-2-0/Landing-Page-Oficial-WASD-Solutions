@@ -1,7 +1,7 @@
 /**
  * Textos de las secciones de la landing. Edita aquí sin tocar componentes.
  * Regla: no inventar clientes, testimonios, reseñas ni cifras de resultados.
- * Las cifras visibles (48 h, 60 días) son condiciones de la oferta.
+ * Sin plazos de entrega publicados: depende de cada proyecto (decisión del equipo).
  */
 
 /** Identificador interno de cada servicio (no se muestra en la web). */
@@ -35,8 +35,8 @@ export const header = {
 export const hero = {
   /** El título se arma así: before + highlight (en coral). */
   title: { before: "Webs, agentes con IA y apps", highlight: "a tu medida" },
-  subtitle: "Lista en 48 horas. La ves antes de pagar.",
-  primaryCta: "Solicita tu demo gratis",
+  subtitle: "Te mostramos cómo quedaría tu proyecto antes de empezar.",
+  primaryCta: "Pide tu demo",
   projectsCta: "Mira lo que hicimos",
   showcase: {
     left: { domain: "doomsday-ivory.vercel.app", web: "/proyectos/doomsday-web.jpg" },
@@ -257,7 +257,7 @@ export const services: { title: string; titleHighlight: string; aside: string; c
       key: "W",
       name: "Páginas web profesionales",
       description: "Que te encuentren y te escriban.",
-      tags: ["Lista en 48 horas"],
+      tags: ["Con demo previa"],
     },
     {
       key: "A",
@@ -399,24 +399,17 @@ export const howItWorks = {
   title: "Cómo trabajamos",
   aside: "",
   steps: [
-    { icon: "whatsapp" as IconName, title: "Nos escribes", text: "Por WhatsApp, en dos minutos." },
-    { icon: "monitor" as IconName, title: "Ves tu demo gratis", text: "En tu celular." },
-    { icon: "clock" as IconName, title: "Lista en 48 horas", text: "Con tus cambios." },
-    { icon: "check" as IconName, title: "Ves resultados", text: "Cada semana, cuántos te escribieron." },
+    { icon: "whatsapp" as IconName, title: "Nos cuentas qué necesitas", text: "Dices tu proyecto en el chat, en un minuto." },
+    { icon: "monitor" as IconName, title: "Te mostramos una demo", text: "La ves en tu celular y la ajustamos contigo." },
+    { icon: "clock" as IconName, title: "La ajustamos y la publicamos", text: "Con los cambios que pidas en la demo." },
+    { icon: "check" as IconName, title: "Te contamos cómo va", text: "Cada semana, cuántas personas te escribieron." },
   ],
-};
-
-export const guarantee = {
-  title: "Garantía de 60 días",
-  text: "Sin los contactos acordados, el siguiente mes es gratis.",
-  linkLabel: "Condiciones",
-  href: "/garantia/",
 };
 
 /* ───────────────────────── Formulario (cierre) ───────────────────────── */
 
 export const leadForm = {
-  title: "Pide tu demo gratis",
+  title: "Pide tu demo",
   intro: "Te la mandamos por WhatsApp.",
   orWhatsapp: "¿Prefieres escribirnos directo?",
   whatsappCta: "Abrir WhatsApp",
@@ -488,7 +481,6 @@ export const footer = {
   legalLinks: [
     { label: "Política de privacidad", href: "/privacidad/" },
     { label: "Términos y condiciones", href: "/terminos/" },
-    { label: "Condiciones de la garantía", href: "/garantia/" },
   ],
   complaintsBook: "Libro de Reclamaciones",
   rights: "Todos los derechos reservados.",

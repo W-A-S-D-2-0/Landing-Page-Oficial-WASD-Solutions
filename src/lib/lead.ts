@@ -64,7 +64,7 @@ export function validateLead(lead: Lead): LeadErrors {
 
 function leadMessage(lead: Lead): string {
   const lines = [
-    "Hola Kodena, quiero mi demo gratis.",
+    "Hola Kodena, quiero pedir mi demo.",
     "",
     `• Nombre: ${lead.name.trim()}`,
     `• Proyecto: ${lead.business.trim()}`,

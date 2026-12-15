@@ -9,7 +9,7 @@ export const site = {
   shortName: "Kodena",
   tagline: "Soluciones digitales para tu proyecto.",
   description:
-    "Webs, agentes con IA y apps a tu medida en Lima: reservas y pedidos, listos en 48 horas y con resultados medidos cada semana.",
+    "Webs, agentes con IA y apps a tu medida en Lima: reservas y pedidos, con una demo previa y reportes cada semana.",
 
   /** URL pública del sitio. Configúrala con NEXT_PUBLIC_SITE_URL. [DOMINIO] */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
@@ -51,7 +51,7 @@ export const site = {
   seo: {
     title: "Webs, agentes con IA y apps en Lima | Kodena",
     description:
-      "Creamos webs, agentes con IA y apps a tu medida en Lima. Te mostramos tu web antes de pagar, la publicamos en 48 horas y te enviamos resultados cada semana.",
+      "Creamos webs, agentes con IA y apps a tu medida en Lima. Empezamos con una demo de tu proyecto, lo publicamos contigo y te enviamos reportes cada semana.",
     keywords: [
       "páginas web para negocios en Lima",
       "diseño web Lima",
