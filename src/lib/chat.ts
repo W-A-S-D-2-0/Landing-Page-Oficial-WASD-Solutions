@@ -194,14 +194,14 @@ export function proposalUrl(answers: Answers, withImage = false): string {
   const blocks = withImage
     ? [
         chat.proposal.withImage(name, title),
-        [subtitle && `_${subtitle}_`, services && `✨ ${services.items.join(", ")}`].filter(Boolean).join("\n"),
+        [subtitle && `_${subtitle}_`, services && `${services.label}: ${services.items.join(", ")}`].filter(Boolean).join("\n"),
         chat.proposal.imageBelow,
       ]
     : [
     chat.proposal.hello(name),
-    `🚀 *${title}*\n_${subtitle}_`,
-    ...sections.map(({ emoji, label, items }) => [`${emoji} *${label}*`, ...items.map((item) => `👉 ${item}`)].join("\n")),
-    `📲 ${phone}`,
+    `*${title}*\n_${subtitle}_`,
+    ...sections.map(({ label, items }) => [`*${label}*`, ...items.map((item) => `- ${item}`)].join("\n")),
+    `Celular: ${phone}`,
     chat.proposal.bye,
       ];
   return whatsappUrl({ type: "lead", message: blocks.join("\n\n") });
