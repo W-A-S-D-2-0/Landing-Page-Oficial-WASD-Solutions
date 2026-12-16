@@ -8,7 +8,7 @@ import { faq } from "@/data/faq";
 import { applyPreset, ask, chatLink, nextStep, progress, proposal, proposalUrl, reply, type Answers, type Preset, type Step, type Turn } from "@/lib/chat";
 import { proposalImage, PROPOSAL_WIDTH } from "@/lib/proposal";
 import { whatsappUrl } from "@/lib/whatsapp";
-import { ArrowRight, ChatBubble, Check, Close, LineIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { ArrowRight, ChatBubble, Check, Close, Collapse, Expand, LineIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { LEAVES_EVENT } from "@/components/ui/EasterEggs";
 import { LogoMark } from "@/components/ui/Logo";
 import styles from "./Chat.module.css";
@@ -45,6 +45,7 @@ const matches = (query: string) => window.matchMedia(query).matches;
 export function Chat() {
   const [bubble, setBubble] = useState(false);
   const [open, setOpen] = useState(false);
+  const [big, setBig] = useState(false);
   const [messages, setMessages] = useState(START);
   const [answers, setAnswers] = useState<Answers>({});
   const [typing, setTyping] = useState(false);
@@ -276,6 +277,7 @@ export function Chat() {
           aria-label={`${chat.name}. ${chat.status}`}
           tabIndex={-1}
           className={styles.panel}
+          data-big={big ? "" : undefined}
           onKeyDown={(event) => event.key === "Escape" && setOpen(false)}
         >
           <header className={`${styles.head} on-deep`}>
@@ -286,6 +288,9 @@ export function Chat() {
               <strong>{chat.name}</strong>
               <small>{typing ? chat.typing : step === "done" ? chat.ready : done > 0 ? chat.progress(done, total) : chat.status}</small>
             </p>
+            <button type="button" className={`${styles.close} ${styles.size}`} onClick={() => setBig((value) => !value)} aria-label={big ? chat.collapse : chat.expand} aria-pressed={big}>
+              {big ? <Collapse size={19} /> : <Expand size={19} />}
+            </button>
             <button type="button" className={styles.close} onClick={() => setOpen(false)} aria-label={chat.close}>
               <Close size={20} />
             </button>

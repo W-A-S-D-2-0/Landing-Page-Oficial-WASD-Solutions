@@ -47,6 +47,11 @@
   text-underline-offset: 4px;
 }
 
+/* Racimo en el hueco de la izquierda, debajo de «Abrir WhatsApp» */
+.deco {
+  margin-top: 56px;
+}
+
 .card {
   padding: 30px;
   border-radius: var(--radius-lg);
@@ -315,6 +320,10 @@
 }
 
 @media (max-width: 960px) {
+  .deco {
+    display: none;
+  }
+
   .grid {
     grid-template-columns: 1fr;
     gap: 36px;

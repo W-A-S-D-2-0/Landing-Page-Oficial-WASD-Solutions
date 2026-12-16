@@ -1,10 +1,18 @@
 .footer {
+  position: relative;
+  overflow: hidden;
   padding: 64px 0 24px;
   background: var(--deep-device);
   color: var(--deep-text);
   --text-muted: var(--deep-muted);
   --border: var(--deep-border);
   --primary: var(--deep-accent);
+}
+
+/* El contenido va por encima de la K de fondo */
+.content {
+  position: relative;
+  z-index: 1;
 }
 
 .top {

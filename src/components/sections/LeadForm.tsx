@@ -7,6 +7,7 @@ import { emptyLead, submitLead, validateLead, type Lead, type LeadErrors } from 
 import { track } from "@/lib/analytics";
 import { ArrowRight, LineIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { Cluster } from "@/components/ui/Deco";
 import styles from "./LeadForm.module.css";
 
 type Field = Exclude<keyof Lead, "privacy">;
@@ -94,6 +95,7 @@ export function LeadForm() {
               <span className="sr-only">(se abre WhatsApp)</span>
             </a>
           </p>
+          <Cluster scale={2.2} className={styles.deco} />
         </div>
 
         <div className={styles.card} data-reveal="zoom">
