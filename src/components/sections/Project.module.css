@@ -1,4 +1,4 @@
-/* Bloque petróleo profundo (igual en los dos temas) */
+/* Bloque de proyectos: petróleo profundo en el tema oscuro y marfil plano de la paleta en el claro */
 .band {
   position: relative;
   overflow: hidden;
@@ -11,6 +11,19 @@
   --cta-bg-hover: var(--deep-cta-hover);
   --cta-fg: var(--deep-cta-fg);
   --cta-shadow: 0 10px 26px var(--deep-shadow);
+}
+
+/* Tema claro: fondo plano del marfil de la marca, como el resto de la página (nada de degradados ni colores nuevos); los vecinos son los fondos alternos */
+:global(:root[data-theme="light"]) .band {
+  background: var(--bg);
+  --deep: var(--bg);
+  --deep-text: var(--text);
+  --deep-muted: var(--text-muted);
+  --deep-border: var(--border-strong);
+  --deep-title: var(--text);
+  --deep-shadow: rgb(18 59 73 / 0.2);
+  --deep-accent: var(--accent-ink);
+  --logo-ink: var(--primary);
 }
 
 /* Pestañas para elegir el proyecto */

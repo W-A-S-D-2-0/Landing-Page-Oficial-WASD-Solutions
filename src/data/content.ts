@@ -71,6 +71,13 @@ export const about = {
   verbs: ["Construir", "Conectar", "Organizar"],
 };
 
+/** Quiénes somos y Cómo trabajamos comparten un solo bloque con dos caras. */
+export const aboutHow = {
+  tabsLabel: "Quiénes somos y cómo trabajamos",
+  next: "Ver cómo trabajamos",
+  stepsLabel: "Pasos",
+};
+
 /* ───────────────────────── Antes y después ───────────────────────── */
 
 /** Ejemplo ilustrativo de un día sin y con Kodena (no son datos de un cliente). */

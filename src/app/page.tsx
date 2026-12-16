@@ -1,11 +1,10 @@
 import { JsonLd } from "@/components/JsonLd";
-import { About } from "@/components/sections/About";
+import { AboutHow } from "@/components/sections/AboutHow";
 import { BeforeAfter } from "@/components/sections/BeforeAfter";
 import { Faq } from "@/components/sections/Closing";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
-import { HowItWorks } from "@/components/sections/HowItWorks";
 import { LeadForm } from "@/components/sections/LeadForm";
 import { LiveDemo } from "@/components/sections/LiveDemo";
 import { Project } from "@/components/sections/Project";
@@ -21,8 +20,7 @@ export default function Home() {
         <Services />
         <LiveDemo />
         <Project />
-        <About />
-        <HowItWorks />
+        <AboutHow />
         <Faq />
         <LeadForm />
       </main>
