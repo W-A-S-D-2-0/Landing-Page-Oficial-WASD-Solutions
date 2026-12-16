@@ -8,7 +8,7 @@
   --brand-2: hsl(calc(var(--hue) + 25) 50% 38%);
   --soft: hsl(var(--hue) 35% 95%);
   position: relative;
-  height: 480px;
+  height: 470px;
   overflow: hidden;
   border-radius: 16px;
   background: var(--mock-bg);
