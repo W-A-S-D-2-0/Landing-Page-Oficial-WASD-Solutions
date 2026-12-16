@@ -79,7 +79,7 @@ export function Faq() {
   const allDone = answered.length === faq.length;
 
   return (
-    <section id="preguntas" className="section section-alt" aria-labelledby="preguntas-title">
+    <section id="preguntas" className="section" aria-labelledby="preguntas-title">
       <div className={`container ${styles.faqGrid}`}>
         <header className={`section-head ${styles.head}`}>
           <h2 id="preguntas-title" className="section-title" data-reveal="mask">

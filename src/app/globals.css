@@ -316,6 +316,15 @@ button:focus-visible {
   background: var(--surface-alt);
 }
 
+/* Dos secciones seguidas que van juntas (mismo fondo): menos aire entre ellas */
+.section-join-end {
+  padding-bottom: 56px;
+}
+
+.section-join-start {
+  padding-top: 56px;
+}
+
 @media (max-width: 760px) {
   .section {
     padding-block: 80px;
