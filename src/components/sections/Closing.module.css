@@ -13,8 +13,21 @@
 }
 
 .head {
+  position: relative;
   grid-area: head;
   margin-bottom: 0 !important;
+}
+
+/* Las hojas grandes asoman por detrás del chat (misma celda de la grilla) */
+.slot {
+  position: relative;
+  grid-area: chat;
+  align-self: stretch;
+  pointer-events: none;
+}
+
+:global(html:not(.js)) .slot {
+  display: none;
 }
 
 .side {
@@ -405,6 +418,10 @@
     position: relative;
     top: auto;
     height: 380px;
+  }
+
+  .slot {
+    display: none;
   }
 }
 

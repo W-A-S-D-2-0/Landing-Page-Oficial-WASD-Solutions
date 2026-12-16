@@ -156,6 +156,15 @@
     0 30px 70px rgb(0 0 0 / 0.3);
   transform-origin: right bottom;
   animation: grow 420ms var(--ease-out);
+  transition:
+    width 480ms var(--ease-out),
+    height 480ms var(--ease-out);
+}
+
+/* Agrandado: más ancho y más alto, sin salirse de la pantalla */
+.panel[data-big] {
+  width: min(620px, calc(100vw - 48px));
+  height: min(820px, calc(100dvh - 32px));
 }
 
 .panel:focus {
@@ -606,6 +615,11 @@
 }
 
 @media (max-width: 640px) {
+  /* En el celular ya ocupa toda la pantalla: no hace falta agrandar */
+  .size {
+    display: none;
+  }
+
   /* Globito discreto: solo el texto */
   .bubble {
     width: 250px;
@@ -637,6 +651,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+
   .panel,
   .bubble,
   .message,

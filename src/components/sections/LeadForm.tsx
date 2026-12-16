@@ -2,10 +2,12 @@
 
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { leadForm } from "@/data/content";
+import { kinds } from "@/data/chat";
 import { emptyLead, submitLead, validateLead, type Lead, type LeadErrors } from "@/lib/lead";
 import { track } from "@/lib/analytics";
-import { ArrowRight, WhatsAppIcon } from "@/components/ui/Icons";
+import { ArrowRight, LineIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { Cluster } from "@/components/ui/Deco";
 import styles from "./LeadForm.module.css";
 
 type Field = Exclude<keyof Lead, "privacy">;
@@ -21,8 +23,8 @@ export function LeadForm() {
   const [sending, setSending] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
-  const update = (field: keyof Lead) => (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const value = event.target instanceof HTMLInputElement && event.target.type === "checkbox" ? event.target.checked : event.target.value;
+  const update = (field: keyof Lead) => (event: ChangeEvent<HTMLInputElement>) => {
+    const value = event.target.type === "checkbox" ? event.target.checked : event.target.value;
     setLead((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
   };
@@ -93,6 +95,7 @@ export function LeadForm() {
               <span className="sr-only">(se abre WhatsApp)</span>
             </a>
           </p>
+          <Cluster scale={2.2} className={styles.deco} />
         </div>
 
         <div className={styles.card} data-reveal="zoom">
@@ -108,32 +111,37 @@ export function LeadForm() {
           ) : (
             <form ref={formRef} onSubmit={onSubmit} noValidate className={styles.form}>
               {field("name", "text", "given-name")}
+              {field("whatsapp", "tel", "tel-national", "tel")}
               {field("business", "text", "organization")}
-              <div className={styles.field}>
-                <label htmlFor="lead-businessType">{leadForm.labels.businessType}</label>
-                <select
-                  id="lead-businessType"
-                  name="businessType"
-                  value={lead.businessType}
-                  onChange={update("businessType")}
-                  aria-invalid={errors.businessType ? true : undefined}
-                  aria-describedby={errors.businessType ? "lead-businessType-error" : undefined}
-                >
-                  <option value="">{leadForm.labels.businessTypePlaceholder}</option>
-                  {leadForm.businessTypes.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
+              {field("link", "text", "url", "url")}
+
+              {/* El rubro se elige con botones (los mismos del chat), no con una lista desplegable */}
+              <fieldset className={`${styles.wide} ${styles.kinds}`} aria-describedby={errors.businessType ? "lead-businessType-error" : undefined}>
+                <legend>{leadForm.labels.businessType}</legend>
+                <div className={styles.chips}>
+                  {kinds.map((kind) => (
+                    <label key={kind.label} className={styles.chip}>
+                      <input
+                        type="radio"
+                        name="businessType"
+                        value={kind.label}
+                        checked={lead.businessType === kind.label}
+                        onChange={update("businessType")}
+                        aria-invalid={errors.businessType ? true : undefined}
+                      />
+                      <span className={styles.chipIcon} aria-hidden="true">
+                        <LineIcon name={kind.icon} size={18} />
+                      </span>
+                      {kind.label}
+                    </label>
                   ))}
-                </select>
+                </div>
                 {errors.businessType && (
                   <p id="lead-businessType-error" className={styles.error}>
                     {errors.businessType}
                   </p>
                 )}
-              </div>
-              {field("whatsapp", "tel", "tel-national", "tel")}
-              <div className={styles.wide}>{field("link", "text", "url", "url")}</div>
+              </fieldset>
 
               <div className={`${styles.wide} ${styles.privacy}`}>
                 <input

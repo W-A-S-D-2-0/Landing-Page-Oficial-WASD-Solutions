@@ -6,6 +6,7 @@ import { faqSection } from "@/data/content";
 import { chatLink } from "@/lib/chat";
 import { ChatBubble, Check } from "@/components/ui/Icons";
 import { LogoMark } from "@/components/ui/Logo";
+import { Blades } from "@/components/ui/Deco";
 import styles from "./Closing.module.css";
 
 /** Cuánto «escribe» Kodena antes de responder, en ms. */
@@ -135,6 +136,10 @@ export function Faq() {
               );
             })}
           </ul>
+        </div>
+
+        <div className={styles.slot}>
+          <Blades />
         </div>
 
         <div className={styles.chat}>

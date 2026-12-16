@@ -67,6 +67,8 @@ export const chat = {
   open: "Chatea con nosotros",
   opens: "(se abre el chat)",
   close: "Cerrar el chat",
+  expand: "Agrandar el chat",
+  collapse: "Reducir el chat",
   log: "Conversación",
   human: "¿Prefieres una persona?",
   humanCta: "WhatsApp",

@@ -135,6 +135,24 @@ export function Plus({ size = 16, className }: IconProps) {
   );
 }
 
+/** Agrandar: dos flechas hacia las esquinas. */
+export function Expand({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base(size)} className={className}>
+      <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" />
+    </svg>
+  );
+}
+
+/** Reducir: dos flechas hacia el centro. */
+export function Collapse({ size = 16, className }: IconProps) {
+  return (
+    <svg {...base(size)} className={className}>
+      <path d="M20 10h-6V4M4 14h6v6M14 10l7-7M3 21l7-7" />
+    </svg>
+  );
+}
+
 export function Close({ size = 16, className }: IconProps) {
   return (
     <svg {...base(size)} className={className}>

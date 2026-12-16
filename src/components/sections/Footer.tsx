@@ -5,6 +5,7 @@ import { isPlaceholder, site } from "@/data/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { ArrowRight, FacebookIcon, InstagramIcon, LinkedInIcon, TikTokIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
+import { FooterMark } from "@/components/ui/FooterMark";
 import styles from "./Footer.module.css";
 
 const SOCIAL_ICONS: Record<string, ReactNode> = {
@@ -26,7 +27,8 @@ export function Footer() {
 
   return (
     <footer className={`${styles.footer} on-deep`}>
-      <div className="container">
+      <FooterMark />
+      <div className={`container ${styles.content}`}>
         <div className={styles.top}>
           <div className={styles.brandCol}>
             <p className={styles.brand}>
