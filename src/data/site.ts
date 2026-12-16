@@ -11,6 +11,9 @@ export const site = {
   description:
     "Webs, agentes con IA y apps a tu medida en Lima: reservas y pedidos, con una demo previa y reportes cada semana.",
 
+  /** Panel interno de Kodena: recibe las conversaciones del chat. Vacío = no se guardan. */
+  panelUrl: process.env.NEXT_PUBLIC_PANEL_URL ?? "https://kodena-crm.vercel.app",
+
   /** URL pública del sitio. Configúrala con NEXT_PUBLIC_SITE_URL. [DOMINIO] */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 

@@ -1,6 +1,7 @@
 import { chat, goals, kinds, serviceWords, topics } from "@/data/chat";
 import { services } from "@/data/content";
 import { faq } from "@/data/faq";
+import { site } from "@/data/site";
 import { normalizePeruPhone } from "@/lib/lead";
 import { whatsappUrl, type WhatsAppIntent } from "@/lib/whatsapp";
 
@@ -181,6 +182,26 @@ export function proposal(answers: Answers) {
     name: answers.name ?? "",
     phone: (answers.phone ?? "").replace(/(\d{3})(?=\d)/g, "$1 "),
   };
+}
+
+/**
+ * Guarda la conversación en el panel de Kodena (POST /api/chat) para que el equipo la vea
+ * aunque el cliente no llegue a enviar el WhatsApp. Se llama en cada turno con todo el chat;
+ * si falla no pasa nada: el cliente sigue con su WhatsApp.
+ */
+export function saveChat(id: string, messages: { mine: boolean; text: string }[], answers: Answers) {
+  if (!site.panelUrl || !messages.some((message) => message.mine)) return;
+  fetch(`${site.panelUrl}/api/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    keepalive: true,
+    body: JSON.stringify({
+      id,
+      completa: nextStep(answers) === "done",
+      propuesta: proposal(answers),
+      mensajes: messages.map((message) => ({ de: message.mine ? "cliente" : "bot", texto: message.text })),
+    }),
+  }).catch(() => {});
 }
 
 /**
