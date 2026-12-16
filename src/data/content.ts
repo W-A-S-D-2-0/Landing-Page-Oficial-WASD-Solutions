@@ -151,8 +151,8 @@ export const liveDemo = {
   title: "Mira cómo quedaría tu proyecto",
   subtitle: "Escribe tu nombre y míralo.",
   fields: {
-    name: { label: "¿Cómo se llama tu proyecto?", placeholder: "Ej.: Dulce Antojo" },
-    description: { label: "¿A qué se dedica?", placeholder: "Ej.: Repostería artesanal con delivery en Surco" },
+    name: { label: "Nombre de tu proyecto", placeholder: "Ej.: Dulce Antojo" },
+    description: { label: "¿A qué se dedica?", placeholder: "Ej.: Repostería con delivery" },
     service: { label: "¿Qué necesitas?" },
   },
   defaults: {
@@ -242,16 +242,6 @@ export type Service = {
   key: KeyLetter;
   name: string;
   description: string;
-  /** Lo que incluye, en etiquetas cortas. */
-  tags: string[];
-};
-
-/** Textos de las miniaturas animadas de cada servicio (ilustrativas). */
-export const serviceDemos = {
-  web: { url: "tumarca.pe", title: "Tu marca", products: ["Torta", "Café", "Caja"] },
-  agent: { ask: "¿Hacen tortas para el sábado?", reply: "¡Sí! ¿Para cuántas personas?" },
-  booking: { day: "Sábado", slot: "Mesa para 4 · 8:00 p. m.", weekdays: ["L", "M", "M", "J", "V", "S", "D"] },
-  app: { title: "Pedido registrado", text: "Torta de chocolate, 15 personas", button: "Aceptar" },
 };
 
 export const services: { title: string; titleHighlight: string; aside: string; cta: string; items: Service[] } = {
@@ -264,25 +254,21 @@ export const services: { title: string; titleHighlight: string; aside: string; c
       key: "W",
       name: "Páginas web profesionales",
       description: "Que te encuentren y te escriban.",
-      tags: ["Con demo previa"],
     },
     {
       key: "A",
       name: "Agentes especializados",
       description: "Responde por ti, de día y de noche.",
-      tags: ["Web y WhatsApp"],
     },
     {
       key: "S",
       name: "Reservas y pedidos",
       description: "Agenda, pedidos y pagos en orden.",
-      tags: ["Yape y Plin"],
     },
     {
       key: "D",
       name: "App a tu medida",
       description: "Para cuando necesites más.",
-      tags: ["Web o móvil"],
     },
   ],
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { projects, projectsSection, serviceIcons } from "@/data/content";
 import { chat } from "@/data/chat";
@@ -12,14 +12,40 @@ import styles from "./Project.module.css";
  * Proyectos: un bloque petróleo profundo con capturas de las webs publicadas
  * y lo que contiene cada una. Las pestañas cambian de proyecto sin recargar;
  * el contenido que cambia no usa data-reveal (el observador solo mira lo que
- * existe al cargar).
+ * existe al cargar). La entrada de las piezas empieza al llegar a la sección
+ * (una sola vez) y se repite, más corta, al cambiar de proyecto.
  */
+
+/** Posición de cada pieza en la entrada escalonada. */
+const at = (order: number) => ({ "--i": order }) as CSSProperties;
 export function Project() {
   const [index, setIndex] = useState(0);
   const project = projects[index];
+  const section = useRef<HTMLElement>(null);
+  const [seen, setSeen] = useState(false);
+
+  // La entrada se dispara cuando la sección aparece en pantalla.
+  useEffect(() => {
+    const node = section.current;
+    if (!node) return;
+    if (!("IntersectionObserver" in window)) {
+      const frame = requestAnimationFrame(() => setSeen(true));
+      return () => cancelAnimationFrame(frame);
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setSeen(true);
+        observer.disconnect();
+      },
+      { threshold: 0.2 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section id="proyectos" className={`section ${styles.band} on-deep`} aria-labelledby="proyectos-title">
+    <section ref={section} id="proyectos" className={`section ${styles.band} on-deep`} aria-labelledby="proyectos-title" data-seen={seen ? "" : undefined}>
       <span className={styles.blade} aria-hidden="true" />
       <div className="container">
         <h2 id="proyectos-title" className="sr-only">
@@ -36,16 +62,20 @@ export function Project() {
 
         <div key={project.id} className={styles.layout}>
           <div className={styles.info}>
-            <p className={styles.label}>
+            <p className={`${styles.label} ${styles.anim}`} style={at(0)}>
               {project.label}
               {project.context && <span>{project.context}</span>}
             </p>
-            <h3 className={`section-title ${styles.title}`}>{project.name}</h3>
-            <p className={styles.intro}>{project.intro}</p>
+            <h3 className={`section-title ${styles.title} ${styles.anim}`} style={at(1)}>
+              {project.name}
+            </h3>
+            <p className={`${styles.intro} ${styles.anim}`} style={at(2)}>
+              {project.intro}
+            </p>
 
             <ul className={styles.items}>
-              {project.items.map((item) => (
-                <li key={item.key}>
+              {project.items.map((item, n) => (
+                <li key={item.key} className={styles.anim} style={at(3 + n)}>
                   <span className={styles.cap}>
                     <LineIcon name={serviceIcons[item.key]} size={24} />
                   </span>
@@ -57,7 +87,7 @@ export function Project() {
               ))}
             </ul>
 
-            <div className={styles.actions}>
+            <div className={`${styles.actions} ${styles.anim}`} style={at(6)}>
               <a
                 {...chatLink({ say: chat.say.project(project.name), answers: { reference: project.name } }, { type: "project", projectName: project.name })}
                 className="btn btn-primary"
@@ -77,7 +107,7 @@ export function Project() {
           </div>
 
           <figure className={styles.visual}>
-            <div className={styles.browser}>
+            <div className={styles.browser} style={at(1)}>
               <div className={styles.browserBar} aria-hidden="true">
                 <i />
                 <i />
@@ -93,7 +123,7 @@ export function Project() {
                 className={styles.shot}
               />
             </div>
-            <div className={styles.phone}>
+            <div className={styles.phone} style={at(5)}>
               <Image
                 src={project.images.mobile.src}
                 alt={project.images.mobile.alt}

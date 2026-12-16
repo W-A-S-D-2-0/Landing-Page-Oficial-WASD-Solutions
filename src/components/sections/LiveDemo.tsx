@@ -192,10 +192,9 @@ export function LiveDemo() {
                 </button>
               ))}
             </div>
-          </div>
 
-          <div className={styles.ctas} data-reveal="">
-            <a
+            <div className={styles.ctas}>
+              <a
               {...chatLink(
                 {
                   say: liveDemo.primaryCta,
@@ -210,12 +209,12 @@ export function LiveDemo() {
               className="btn btn-primary"
               data-track="demo_cta_click"
               data-track-label="demo-en-vivo"
-            >
-              <ChatBubble size={24} />
-              {liveDemo.primaryCta}
-              
-              <span className="sr-only">{chat.opens}</span>
-            </a>
+              >
+                <ChatBubble size={24} />
+                {liveDemo.primaryCta}
+                <span className="sr-only">{chat.opens}</span>
+              </a>
+            </div>
           </div>
         </div>
 
